@@ -5,7 +5,7 @@ import Icon from "./Icon";
 import { showContextMenu } from "./ContextMenu";
 import { showAddToSheetPanel } from "./AddToSheetPanel";
 import { showDownloadPanel } from "./DownloadPanel";
-import { TrackPlayerSingleton, useCurrentMusic } from "@/core/trackPlayer";
+import { TrackPlayerSingleton, useCurrentMusic, useMusicState } from "@/core/trackPlayer";
 import { navigate } from "@/core/router";
 import {
     batchSetLike,
@@ -152,6 +152,7 @@ export default function MusicList(props: IMusicListProps) {
         onSelectModeChange,
     } = props;
     const currentMusic = useCurrentMusic();
+    const isAudioPlaying = useMusicState() === "playing";
     const likesVersion = useAtomValue(likesVersionAtom);
     const downloadTasks = useAtomValue(downloadTasksAtom);
     useDownloadSetup();
@@ -728,13 +729,25 @@ export default function MusicList(props: IMusicListProps) {
                         )}
                         <div className="music-row-index">
                             {playing ? (
-                                <Icon name="musicNote" size={14} style={{ color: "var(--primary-color)" }} />
+                                <span
+                                    className={`playing-eq${isAudioPlaying ? "" : " paused"}`}
+                                    aria-hidden
+                                >
+                                    <i />
+                                    <i />
+                                    <i />
+                                </span>
                             ) : (
                                 rowIndex + 1
                             )}
                         </div>
                         <div className="music-row-main">
-                            <Cover src={musicItem.artwork} size={40} borderRadius={5} />
+                            <Cover
+                                src={musicItem.artwork}
+                                size={40}
+                                borderRadius={6}
+                                className="music-row-cover"
+                            />
                             <div className="music-row-info">
                                 <span className="music-row-title">
                                     {musicItem.title}

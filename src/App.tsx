@@ -149,7 +149,7 @@ function MainContent(props: { onOpenDetail: () => void }) {
                         <Icon name="back" size={18} />
                     </button>
                     <div className="search-input-wrap" ref={searchBoxRef}>
-                        <Icon name="search" size={14} style={{ color: "var(--text-tertiary)" }} />
+                        <Icon name="search" size={14} className="search-input-icon" />
                         <input
                             placeholder="搜索音乐、歌单、专辑、歌手"
                             value={keyword}
@@ -165,6 +165,16 @@ function MainContent(props: { onOpenDetail: () => void }) {
                                 }
                             }}
                         />
+                        {keyword && (
+                            <span
+                                className="search-input-clear"
+                                title="清除"
+                                onMouseDown={(e) => e.preventDefault()}
+                                onClick={() => setKeyword("")}
+                            >
+                                <Icon name="close" size={11} />
+                            </span>
+                        )}
                         {historyVisible && <SearchHistoryPanel onPick={runSearch} />}
                     </div>
                     {/*
@@ -297,7 +307,11 @@ export default function App() {
         <div className="app-shell">
             <Sidebar />
             <MainContent onOpenDetail={openMusicDetail} />
-            <PlayerBar onOpenDetail={openMusicDetail} onOpenComments={() => openMusicDetail("comment")} />
+            <PlayerBar
+                detailOpen={musicDetailVisible}
+                onOpenDetail={openMusicDetail}
+                onOpenComments={() => openMusicDetail("comment")}
+            />
             <MusicDetailOverlay
                 visible={musicDetailVisible}
                 view={musicDetailView}

@@ -76,8 +76,12 @@ function formatTime(s: number) {
     return `${min}:${sec.toString().padStart(2, "0")}`;
 }
 
-export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComments?: () => void }) {
-    const { onOpenDetail, onOpenComments } = props;
+export default function PlayerBar(props: {
+    detailOpen?: boolean;
+    onOpenDetail?: () => void;
+    onOpenComments?: () => void;
+}) {
+    const { detailOpen = false, onOpenDetail, onOpenComments } = props;
     const currentMusic = useCurrentMusic();
     const musicState = useMusicState();
     const progress = useProgress();
@@ -102,6 +106,7 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
     // 音效开关：「更多」菜单里音效那一行的勾选态要跟着变
     const effectSettings = useAudioEffect();
     const [liked, setLiked] = useState(false);
+    const [likePop, setLikePop] = useState(false);
     const likesVersion = useAtomValue(likesVersionAtom);
     /** 队列一进歌就在歌单入口图标上弹一次提示，两秒后自己收回去 */
     const playListAddedSeq = useAtomValue(playListAddedAtom);
@@ -131,6 +136,10 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
         }
         const next = await toggleLike(currentMusic);
         setLiked(next);
+        if (next) {
+            setLikePop(true);
+            setTimeout(() => setLikePop(false), 360);
+        }
         showToast(next ? "已添加到我喜欢的音乐" : "已取消喜欢");
     };
 
@@ -172,9 +181,6 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
         // 阻止冒泡：context-menu 靠 window 的 click 关闭，不拦的话刚打开就会被这次点击关掉
         e.stopPropagation();
         const music = currentMusic;
-        if (!music) {
-            return;
-        }
         const rect = e.currentTarget.getBoundingClientRect();
         const anchor = { left: rect.left, top: rect.top };
         showContextMenu(
@@ -193,28 +199,23 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
                     checked: sleepTimer.mode !== "off",
                     onClick: () => showSleepMenu(anchor),
                 },
-                {
-                    title: "下载",
-                    icon: "download",
-                    onClick: () => showDownloadPanel([music]),
-                },
-                {
-                    title: "收藏",
-                    icon: "addToSheet",
-                    onClick: () => showAddToSheetPanel(music),
-                },
-                // 音效开着时它已经常驻播放栏右侧，这里不再重复给入口
-                ...(effectSettings.enabled
-                    ? []
-                    : [
+                ...(music
+                    ? [
                           {
-                              title: "音效",
-                              icon: "soundEffect",
-                              onClick: () => showAudioEffectPanel(),
+                              title: "下载",
+                              icon: "download",
+                              onClick: () => showDownloadPanel([music]),
                           },
-                      ]),
+                      ]
+                    : []),
+                {
+                    title: "音效",
+                    icon: "soundEffect",
+                    checked: effectSettings.enabled,
+                    onClick: () => showAudioEffectPanel(),
+                },
             ],
-            // 贴底的播放栏：菜单向上展开；两项短文字，宽度贴内容
+            // 贴底的播放栏：菜单向上展开；短文字，宽度贴内容
             { above: true, compact: true },
         );
     };
@@ -399,13 +400,24 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
                     style={{ cursor: currentMusic ? "pointer" : "default" }}
                     onClick={() => currentMusic && onOpenDetail?.()}
                 >
-                    <div className={`playerbar-disc${playing ? " playing" : ""}`}>
-                        <Cover
-                            src={currentMusic?.artwork}
-                            size={60}
-                            borderRadius={30}
-                            className="playerbar-cover"
-                        />
+                    <div className={`playerbar-disc-wrap${currentMusic ? " interactive" : ""}`}>
+                        <div className={`playerbar-disc${playing ? " playing" : ""}`}>
+                            <Cover
+                                src={currentMusic?.artwork}
+                                size={60}
+                                borderRadius={30}
+                                className="playerbar-cover"
+                            />
+                        </div>
+                        {currentMusic && (
+                            <div className="playerbar-disc-overlay" aria-hidden>
+                                <Icon
+                                    name="chevronDown"
+                                    size={18}
+                                    className={`playerbar-disc-chevron${detailOpen ? " open" : ""}`}
+                                />
+                            </div>
+                        )}
                     </div>
                     <div className="playerbar-info">
                         <Marquee
@@ -420,7 +432,9 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
                     {currentMusic && (
                         <div className="playerbar-counts">
                             <button
-                                className="playerbar-count-btn"
+                                className={`playerbar-count-btn${liked ? " liked" : ""}${
+                                    likePop ? " pop" : ""
+                                }`}
                                 title={liked ? "取消喜欢" : "喜欢"}
                                 onClick={(e) => {
                                     e.stopPropagation();
@@ -430,11 +444,7 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
                                 <Icon
                                     name={liked ? "heartFilled" : "heart"}
                                     size={17}
-                                    style={{
-                                        color: liked
-                                            ? "var(--primary-color)"
-                                            : "var(--text-color)",
-                                    }}
+                                    className="playerbar-heart-icon"
                                 />
                                 {(songCounts?.likeCountDesc ??
                                     formatCountBadge(songCounts?.likeCount)) && (
@@ -473,25 +483,25 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
                         <Icon name={repeatModeMeta[repeatMode].icon} size={16} />
                     </button>
                     <button
-                        className="playerbar-control-btn"
+                        className="playerbar-control-btn playerbar-skip-btn"
                         onClick={() => TrackPlayerSingleton.skipToPrevious()}
                         title="上一首 (←)"
                     >
                         <Icon name="prev" size={20} />
                     </button>
                     <button
-                        className="playerbar-play-btn"
+                        className={`playerbar-play-btn${playing ? " playing" : ""}`}
                         onClick={() => TrackPlayerSingleton.togglePlay()}
                         title={loading ? "取消加载 (空格)" : playing ? "暂停 (空格)" : "播放 (空格)"}
                     >
                         {loading ? (
                             <span className="playerbar-spinner" />
                         ) : (
-                            <Icon name={playing ? "pause" : "play"} size={16} />
+                            <Icon name={playing ? "pause" : "play"} size={17} />
                         )}
                     </button>
                     <button
-                        className="playerbar-control-btn"
+                        className="playerbar-control-btn playerbar-skip-btn"
                         onClick={() => TrackPlayerSingleton.skipToNext()}
                         title="下一首 (→)"
                     >
@@ -511,11 +521,12 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
                     </div>
                 </div>
 
-                {/* 右：音质 / 桌面歌词 / 翻译 / 音量 / 更多（喜欢与评论已移到歌名右侧） */}
+                {/* 右：音质 / 桌面歌词 / 翻译 / 音量 / 收藏 / 更多（喜欢与评论已移到歌名右侧） */}
                 <div className="playerbar-right">
                     {badgeQuality && (
                         <button
                             className={`playerbar-quality${qualitySwapping ? " swapping" : ""}`}
+                            data-quality={badgeQuality}
                             title={qualitySwapping ? "正在切换音质，缓冲完成后无缝接管" : "选择音质"}
                             onClick={showQualityMenu}
                         >
@@ -569,30 +580,22 @@ export default function PlayerBar(props: { onOpenDetail?: () => void; onOpenComm
                             </div>
                         </div>
                     </div>
-                    {/* 音效入口：开着时常驻这里（网易云也是把当前音效摆在播放栏）；
-                        关着时只在「更多」菜单里给入口，避免常驻一排用不上的按钮。
-                        ON 角标与「词/文」两个开关同一套视觉语言。 */}
-                    <div className="playerbar-effect-entry">
-                        <button
-                            className={`playerbar-effect-btn${effectSettings.enabled ? " on" : ""}`}
-                            title={effectSettings.enabled ? "音效已开启，点击调整" : "音效"}
-                            onClick={() => showAudioEffectPanel()}
-                        >
-                            <Icon name="soundEffect" size={16} />
-                            {effectSettings.enabled && (
-                                <span className="playerbar-lyrics-badge">ON</span>
-                            )}
-                        </button>
-                    </div>
                     {currentMusic && (
                         <button
                             className="playerbar-control-btn"
-                            title="更多操作"
-                            onClick={showMoreMenu}
+                            title="收藏到歌单"
+                            onClick={() => showAddToSheetPanel(currentMusic)}
                         >
-                            <Icon name="more" size={16} />
+                            <Icon name="addToSheet" size={16} />
                         </button>
                     )}
+                    <button
+                        className="playerbar-control-btn"
+                        title="更多操作"
+                        onClick={showMoreMenu}
+                    >
+                        <Icon name="more" size={16} />
+                    </button>
                 </div>
             </div>
         </div>

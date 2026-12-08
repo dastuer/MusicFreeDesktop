@@ -7,47 +7,76 @@
 
 :root {
     --primary-color: #ec4141;
+    --primary-hover: #f25252;
+    --primary-text: #d93636;
+    --primary-soft: rgba(236, 65, 65, 0.095);
+    --primary-border: rgba(236, 65, 65, 0.36);
+    --primary-glow: rgba(236, 65, 65, 0.28);
     --page-bg: #ffffff;
-    --sidebar-bg: rgba(246, 246, 248, 0.82);
-    --hover-bg: rgba(0, 0, 0, 0.06);
-    --active-bg: rgba(0, 0, 0, 0.09);
-    --text-color: #333333;
-    --text-secondary: #666666;
-    --text-tertiary: #999999;
-    --text-placeholder: #cccccc;
-    --skeleton-bg: #ececec;
-    --skeleton-highlight: #f8f8f8;
-    --divider: rgba(0, 0, 0, 0.09);
+    --sidebar-bg: #f6f6f9;
+    --surface-subtle: #f5f5f8;
+    --surface-card: #fafafa;
+    --surface-elevated: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --cover-ring: rgba(0, 0, 0, 0.07);
+    --hover-bg: rgba(0, 0, 0, 0.055);
+    --active-bg: rgba(0, 0, 0, 0.085);
+    --text-color: #222226;
+    --text-secondary: #606068;
+    --text-tertiary: #94949e;
+    --text-placeholder: #c2c2ca;
+    --skeleton-bg: #ececf0;
+    --skeleton-highlight: #f7f7fa;
+    --divider: rgba(0, 0, 0, 0.075);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.16), 0 4px 14px rgba(0, 0, 0, 0.06);
     /* 刚发布评论的定位高亮：主题红压低透明度做成淡淡一层，
        另配左侧一条主色竖线（--cmt-flash-bar）做视觉锚点 */
     --cmt-flash: rgba(236, 65, 65, 0.075);
     --cmt-flash-bar: rgba(236, 65, 65, 0.85);
-    --playerbar-bg: rgba(246, 246, 248, 0.88);
-    --mask: rgba(0, 0, 0, 0.4);
+    --playerbar-bg: rgba(250, 250, 252, 0.92);
+    --mask: rgba(0, 0, 0, 0.38);
     --titlebar-height: 64px;
     --playerbar-height: 80px;
     --sidebar-width: 208px;
 }
 
 html[data-theme="dark"] {
-    --page-bg: #1a1a1a;
-    --sidebar-bg: rgba(20, 20, 20, 0.85);
-    --hover-bg: rgba(255, 255, 255, 0.08);
-    --active-bg: rgba(255, 255, 255, 0.13);
+    --primary-color: #f04b4b;
+    --primary-hover: #f75c5c;
+    --primary-text: #ff6b6b;
+    --primary-soft: rgba(240, 75, 75, 0.14);
+    --primary-border: rgba(240, 75, 75, 0.42);
+    --primary-glow: rgba(240, 75, 75, 0.34);
+    --page-bg: #161618;
+    --sidebar-bg: #121214;
+    --surface-subtle: rgba(255, 255, 255, 0.05);
+    --surface-card: rgba(255, 255, 255, 0.032);
+    --surface-elevated: rgba(34, 34, 38, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --cover-ring: rgba(255, 255, 255, 0.09);
+    --hover-bg: rgba(255, 255, 255, 0.07);
+    --active-bg: rgba(255, 255, 255, 0.115);
     /* 评论区昵称色：暗色下用网易云同款灰蓝 */
-    --cmt-nick-color: #7a8a99;
-    --text-color: #e5e5e5;
-    --text-secondary: #a8a8a8;
-    --text-tertiary: #7c7c7c;
-    --text-placeholder: #5c5c5c;
-    --skeleton-bg: rgba(255, 255, 255, 0.07);
-    --skeleton-highlight: rgba(255, 255, 255, 0.13);
-    --divider: rgba(255, 255, 255, 0.09);
+    --cmt-nick-color: #7c93aa;
+    --text-color: #ededef;
+    --text-secondary: #a1a1aa;
+    --text-tertiary: #6e6e78;
+    --text-placeholder: #4e4e56;
+    --skeleton-bg: rgba(255, 255, 255, 0.065);
+    --skeleton-highlight: rgba(255, 255, 255, 0.12);
+    --divider: rgba(255, 255, 255, 0.075);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.24);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.58), 0 6px 18px rgba(0, 0, 0, 0.32);
     /* 暗色下主色底几乎看不出来，抬高透明度保持同样的「淡」 */
-    --cmt-flash: rgba(236, 65, 65, 0.13);
+    --cmt-flash: rgba(240, 75, 75, 0.14);
     --cmt-flash-bar: rgba(244, 96, 96, 0.9);
-    --playerbar-bg: rgba(25, 25, 25, 0.9);
-    --mask: rgba(0, 0, 0, 0.6);
+    --playerbar-bg: rgba(22, 22, 26, 0.92);
+    --mask: rgba(0, 0, 0, 0.58);
 }
 
 * {
@@ -91,15 +120,15 @@ img {
 }
 
 ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(128, 128, 128, 0.35);
-    border-radius: 4px;
+    background: rgba(128, 128, 138, 0.24);
+    border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(128, 128, 128, 0.55);
+    background: rgba(128, 128, 138, 0.45);
 }
 ::-webkit-scrollbar-track {
     background: transparent;
@@ -119,7 +148,9 @@ img {
     grid-row: 1;
     grid-column: 1;
     background: var(--sidebar-bg);
-    backdrop-filter: blur(40px);
+    backdrop-filter: blur(40px) saturate(160%);
+    -webkit-backdrop-filter: blur(40px) saturate(160%);
+    border-right: 1px solid var(--divider);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -150,10 +181,16 @@ img {
     z-index: 101;
     /* 顶部分隔线由贴顶的进度条轨道充当，不再画 border-top */
     background: var(--playerbar-bg);
-    backdrop-filter: blur(40px);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    box-shadow: var(--specular-top), 0 -4px 24px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
-    padding: 8px 16px;
+    padding: 8px 20px;
+}
+
+html[data-theme="dark"] .app-playerbar {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 -6px 28px rgba(0, 0, 0, 0.28);
 }
 
 /* ---------- 标题栏（拖拽区） ---------- */
@@ -162,31 +199,40 @@ img {
     -webkit-app-region: drag;
     display: flex;
     align-items: center;
-    padding: 10px 0 0 12px;
+    padding: 10px 0 0 16px;
     flex-shrink: 0;
-    gap: 6px;
+    gap: 8px;
 }
 
 .titlebar-nav-btn {
     -webkit-app-region: no-drag;
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: 9px;
     border: 1px solid var(--divider);
-    background: transparent;
-    color: var(--text-color);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
 }
 
 .titlebar-nav-btn:hover:not(:disabled) {
     background: var(--hover-bg);
+    color: var(--text-color);
+    border-color: var(--glass-border);
+}
+
+.titlebar-nav-btn:active:not(:disabled) {
+    transform: scale(0.94);
 }
 
 .titlebar-nav-btn:disabled {
     color: var(--text-placeholder);
+    background: transparent;
+    border-color: transparent;
     cursor: default;
 }
 
@@ -194,13 +240,14 @@ img {
 .titlebar-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     -webkit-app-region: no-drag;
 }
 
 .titlebar-nav-btn.active {
-    color: var(--primary-color);
-    border-color: var(--primary-color);
+    color: var(--primary-text);
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
 }
 
 /*
@@ -219,31 +266,46 @@ img {
 
 /* ---------- 侧边栏 ---------- */
 .sidebar-nav {
-    padding: 4px 12px;
+    padding: 4px 10px;
     flex-shrink: 0;
 }
 
 .sidebar-item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 10px;
     height: 38px;
     padding: 0 12px;
-    border-radius: 8px;
-    color: var(--text-color);
-    font-size: 14px;
+    border-radius: 9px;
+    color: var(--text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
     cursor: pointer;
     margin-bottom: 2px;
+    transition: background 0.16s ease, color 0.16s ease;
 }
 
 .sidebar-item:hover {
     background: var(--hover-bg);
+    color: var(--text-color);
 }
 
 .sidebar-item.active {
-    background: var(--active-bg);
+    background: var(--primary-soft);
     font-weight: 600;
-    color: var(--text-color);
+    color: var(--primary-text);
+}
+
+.sidebar-item.active::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 9px;
+    bottom: 9px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--primary-color);
 }
 
 .sidebar-item.active .sidebar-item-icon {
@@ -252,30 +314,58 @@ img {
 
 /* 侧边栏歌单拖动排序：被拖项抬起浮在上面，其余项带过渡实时让位 */
 .sidebar-item.dragging {
-    background: var(--hover-bg);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    background: var(--surface-elevated);
+    color: var(--text-color);
+    box-shadow: var(--shadow-md);
     cursor: grabbing;
 }
 
 .sidebar-item-icon {
-    color: var(--text-secondary);
+    color: var(--text-tertiary);
     display: flex;
+    transition: color 0.16s ease;
+}
+
+.sidebar-item:hover .sidebar-item-icon {
+    color: var(--text-color);
 }
 
 .sidebar-section-title {
-    font-size: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     color: var(--text-tertiary);
-    padding: 16px 12px 6px;
+    padding: 18px 14px 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    transition: color 0.15s ease;
+}
+
+.sidebar-section-title:hover {
+    color: var(--text-secondary);
 }
 
 /* 分组标题右侧操作区（新建歌单 + 展开/收起箭头） */
 .sidebar-section-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+}
+
+.sidebar-section-actions > span {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-section-actions > span:hover {
+    background: var(--hover-bg);
+    color: var(--text-color) !important;
 }
 
 /* 「我的歌单」分组的收起箭头：展开朝下，收起转成朝右 */
@@ -318,7 +408,7 @@ img {
 .sidebar-sheet-list {
     flex: 1;
     overflow-y: auto;
-    padding: 0 12px 12px;
+    padding: 0 10px 12px;
     -webkit-app-region: no-drag;
 }
 
@@ -345,6 +435,7 @@ img {
 .section-title {
     font-size: 20px;
     font-weight: 700;
+    letter-spacing: -0.015em;
     margin: 28px 0 14px;
     display: flex;
     align-items: center;
@@ -353,19 +444,19 @@ img {
 
 /* 发现页分区容器：明确的纵向间距，避免 margin 塌陷导致标题重叠 */
 .home-section {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 /* 推荐歌单分类（网易云风格）：顶部一行代表标签 + 「更多分类」浮窗 */
 .sheet-tagbar-wrap {
     position: relative;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
 .sheet-tagbar {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     overflow-x: auto;
     /* 溢出滚动时给胶囊阴影/焦点留点余地 */
     padding: 2px;
@@ -382,25 +473,32 @@ img {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 7px 20px;
+    padding: 6px 18px;
     border-radius: 999px;
     border: 1px solid var(--divider);
-    background: transparent;
-    color: var(--text-color);
+    background: var(--surface-subtle);
+    color: var(--text-secondary);
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
 }
 
 .sheet-tag-pill:hover {
     background: var(--hover-bg);
+    color: var(--text-color);
+    border-color: var(--glass-border);
+}
+
+.sheet-tag-pill:active {
+    transform: scale(0.96);
 }
 
 .sheet-tag-pill.active {
-    /* 主题色固定 #ec4141，直接写 rgba（见 2446 行同款做法） */
-    border-color: rgba(236, 65, 65, 0.55);
-    background: rgba(236, 65, 65, 0.12);
-    color: var(--primary-color);
+    border-color: var(--primary-border);
+    background: var(--primary-soft);
+    color: var(--primary-text);
     font-weight: 600;
 }
 
@@ -415,18 +513,16 @@ img {
    右缘对齐按钮、左缘顶到内容区左边），分层样式沿用 search-history-panel 的做法 */
 .sheet-tag-popover {
     position: absolute;
-    top: calc(100% + 8px);
+    top: calc(100% + 10px);
     z-index: 250;
-    background: var(--page-bg);
-    border: 1px solid var(--divider);
-    border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    background: var(--surface-elevated);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    box-shadow: var(--specular-top), var(--shadow-lg);
     padding: 18px 22px 22px;
-    animation: fade-in 0.14s ease;
-}
-
-html[data-theme="dark"] .sheet-tag-popover {
-    background: #242424;
+    animation: popover-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sheet-tag-popover-tabs {
@@ -441,10 +537,15 @@ html[data-theme="dark"] .sheet-tag-popover {
     border: none;
     background: transparent;
     padding: 0 0 8px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     color: var(--text-secondary);
     cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.sheet-tag-popover-tab:hover {
+    color: var(--text-color);
 }
 
 .sheet-tag-popover-tab.active {
@@ -460,14 +561,14 @@ html[data-theme="dark"] .sheet-tag-popover {
     bottom: 0;
     width: 24px;
     height: 3px;
-    border-radius: 2px;
+    border-radius: 999px;
     background: var(--primary-color);
 }
 
 .sheet-tag-popover-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px 14px;
+    gap: 10px 12px;
     max-height: 40vh;
     overflow-y: auto;
 }
@@ -476,23 +577,24 @@ html[data-theme="dark"] .sheet-tag-popover {
 .sheet-tag-popover-pill {
     /* 透明描边占位：激活时才上主题色描边，避免加边框导致尺寸跳动 */
     border: 1px solid transparent;
-    padding: 7px 20px;
+    padding: 6px 18px;
     border-radius: 999px;
-    background: var(--hover-bg);
+    background: var(--surface-subtle);
     color: var(--text-color);
     font-size: 13px;
     cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .sheet-tag-popover-pill:hover {
-    background: var(--active-bg);
+    background: var(--hover-bg);
 }
 
 /* 激活态与顶部胶囊同款：主题色浅底 + 主题色描边 + 主题色文字 */
 .sheet-tag-popover-pill.active {
-    border-color: rgba(236, 65, 65, 0.55);
-    background: rgba(236, 65, 65, 0.12);
-    color: var(--primary-color);
+    border-color: var(--primary-border);
+    background: var(--primary-soft);
+    color: var(--primary-text);
     font-weight: 600;
 }
 
@@ -510,47 +612,151 @@ html[data-theme="dark"] .sheet-tag-popover {
     cursor: pointer;
 }
 
-/* 卡片方形封面容器 */
+/* 卡片方形封面容器：微描边内环防止亮色封面融进白底，悬停时内部封面柔和放大 */
 .square-cover {
+    position: relative;
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
+    background: var(--surface-subtle);
+    transition: box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.square-cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--cover-ring);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.square-cover img {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-card:hover .square-cover img {
+    transform: scale(1.05);
+}
 
 .btn-primary {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, #f65656 0%, var(--primary-color) 100%);
     color: #fff;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 8px 18px;
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    box-shadow: 0 3px 10px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.16s ease;
 }
 
-.btn-primary:hover {
-    filter: brightness(1.08);
+.btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 5px 14px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-primary:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+    box-shadow: none;
 }
 
 .btn-ghost {
-    background: transparent;
+    background: var(--surface-subtle);
     color: var(--text-color);
     border: 1px solid var(--divider);
-    border-radius: 8px;
+    border-radius: 9px;
     padding: 7px 16px;
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
 }
 
-.btn-ghost:hover {
+.btn-ghost:hover:not(:disabled) {
     background: var(--hover-bg);
+    border-color: var(--glass-border);
+}
+
+.btn-ghost:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn-ghost:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+/* 正在播放律动条（列表行 / 播放队列当前曲共用）：三根品牌红细柱交替起伏，暂停时优雅静止 */
+.playing-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    width: 14px;
+    height: 13px;
+}
+
+.playing-eq i {
+    display: block;
+    width: 2.5px;
+    border-radius: 999px;
+    background: var(--primary-color);
+    animation: playing-eq-bounce 0.9s ease-in-out infinite;
+}
+
+.playing-eq i:nth-child(1) {
+    height: 45%;
+    animation-delay: 0s;
+}
+
+.playing-eq i:nth-child(2) {
+    height: 90%;
+    animation-delay: 0.22s;
+}
+
+.playing-eq i:nth-child(3) {
+    height: 62%;
+    animation-delay: 0.44s;
+}
+
+.playing-eq.paused i {
+    animation-play-state: paused;
+    height: 36%;
+}
+
+.playing-eq.paused i:nth-child(2) {
+    height: 64%;
+}
+
+@keyframes playing-eq-bounce {
+    0%,
+    100% {
+        height: 28%;
+    }
+    50% {
+        height: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .playing-eq i {
+        animation: none;
+    }
 }
 
 /* ---------- 歌曲列表 ---------- */
@@ -579,11 +785,14 @@ html[data-theme="dark"] .sheet-tag-popover {
     gap: 12px;
     color: var(--text-tertiary);
     font-size: 12px;
-    padding: 0 8px 8px;
+    font-weight: 500;
+    padding: 6px 10px 8px;
     border-bottom: 1px solid var(--divider);
     position: sticky;
     top: 0;
-    background: var(--page-bg);
+    background: color-mix(in srgb, var(--page-bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     z-index: 5;
 }
 
@@ -592,13 +801,26 @@ html[data-theme="dark"] .sheet-tag-popover {
     grid-template-columns: var(--music-row-cols);
     gap: 12px;
     align-items: center;
-    padding: 8px;
-    border-radius: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
     cursor: pointer;
+    transition: background 0.14s ease;
 }
 
 .music-row:hover {
     background: var(--hover-bg);
+}
+
+.music-row.playing {
+    background: var(--primary-soft);
+}
+
+.music-row.playing:hover {
+    background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+}
+
+.music-row-cover {
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), inset 0 0 0 1px var(--cover-ring);
 }
 
 /* ---------- 多选工具条 ---------- */
@@ -618,19 +840,22 @@ html[data-theme="dark"] .sheet-tag-popover {
     display: flex;
     align-items: center;
     gap: 6px;
-    width: 73px;
-    padding: 7px 12px;
+    width: 78px;
+    padding: 6px 12px;
     border: 1px solid var(--divider);
-    border-radius: 16px;
+    border-radius: 999px;
+    background: var(--surface-subtle);
     color: var(--text-tertiary);
-    transition: width 0.25s ease, border-color 0.12s;
+    transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 /* 聚焦或已输入内容时展开：失焦后只要还有关键词就保持展开 */
 .music-search-box:focus-within,
 .music-search-box:has(input:not(:placeholder-shown)) {
-    width: 150px;
-    border-color: var(--primary-color);
+    width: 168px;
+    background: var(--page-bg);
+    border-color: var(--primary-border);
+    box-shadow: 0 0 0 3px var(--primary-soft);
     color: var(--text-secondary);
 }
 
@@ -666,7 +891,8 @@ html[data-theme="dark"] .sheet-tag-popover {
 }
 
 .music-row.playing .music-row-title {
-    color: var(--primary-color);
+    color: var(--primary-text);
+    font-weight: 600;
 }
 
 .music-row-index {
@@ -933,16 +1159,20 @@ html[data-theme="dark"] .sheet-tag-popover {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
-    background: var(--page-bg);
-    border: 1px solid var(--divider);
-    border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    padding: 8px 16px;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    box-shadow: var(--specular-top), var(--shadow-lg);
     z-index: 60;
+    animation: slide-up 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .music-selection-count {
     font-size: 13px;
+    font-weight: 500;
     color: var(--text-secondary);
     margin-right: 4px;
     white-space: nowrap;
@@ -952,15 +1182,15 @@ html[data-theme="dark"] .sheet-tag-popover {
 .music-selection-bar .btn-primary {
     white-space: nowrap;
     flex-shrink: 0;
-    padding: 5px 10px;
+    padding: 5px 11px;
     font-size: 12px;
 }
 
 /* ---------- 卡片网格 ---------- */
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+    gap: 20px 18px;
     margin-bottom: 6px;
     /*
      * 网格项默认 align-self:stretch 会被拉到整行高度，子元素里的 height:100%
@@ -972,7 +1202,7 @@ html[data-theme="dark"] .sheet-tag-popover {
 
 .media-card {
     cursor: pointer;
-    transition: transform 0.18s ease;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     /* 标题是 nowrap，网格项的 min-width:auto 会让长标题把列撑宽、压到邻列 */
     min-width: 0;
 }
@@ -983,7 +1213,11 @@ html[data-theme="dark"] .sheet-tag-popover {
 
 .media-card:hover .square-cover,
 .media-card:hover .media-card-artwork {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--shadow-md);
+}
+
+.media-card:hover .media-card-title {
+    color: var(--primary-text);
 }
 
 /* 加载骨架屏 */
@@ -1023,6 +1257,7 @@ html[data-theme="dark"] .sheet-tag-popover {
 .page-header-title {
     font-size: 24px;
     font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .page-header-sub {
@@ -1044,11 +1279,18 @@ html[data-theme="dark"] .sheet-tag-popover {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: var(--hover-bg);
-    border-radius: 7px;
-    padding: 4px 8px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--divider);
+    border-radius: 999px;
+    padding: 5px 12px;
     color: var(--text-secondary);
     flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.source-switcher:hover {
+    background: var(--hover-bg);
+    border-color: var(--glass-border);
 }
 
 .source-switcher-label {
@@ -1074,18 +1316,20 @@ html[data-theme="dark"] .sheet-tag-popover {
     align-items: center;
     gap: 4px;
     font-size: 12px;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--text-tertiary);
     background: transparent;
-    border: none;
-    padding: 4px 10px;
+    border: 1px solid transparent;
+    padding: 4px 11px;
     border-radius: 999px;
     cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .section-refresh-btn:hover:not(:disabled) {
     color: var(--text-color);
     background: var(--hover-bg);
+    border-color: var(--divider);
 }
 
 .section-refresh-btn:disabled {
@@ -1101,9 +1345,10 @@ html[data-theme="dark"] .sheet-tag-popover {
 .source-note {
     font-size: 13px;
     color: var(--text-secondary);
-    background: var(--hover-bg);
-    border-radius: 8px;
-    padding: 16px;
+    background: var(--surface-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 16px 18px;
     /* 与下方内容（如歌单卡片网格）保持呼吸间距 */
     margin-bottom: 16px;
 }
@@ -1114,32 +1359,36 @@ html[data-theme="dark"] .sheet-tag-popover {
     left: 0;
     bottom: 0;
     right: 0;
-    padding: 18px 8px 6px;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+    padding: 20px 9px 7px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.68));
     color: #fff;
     font-size: 11px;
+    font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    border-radius: 0 0 8px 8px;
+    border-radius: 0 0 10px 10px;
+    z-index: 2;
 }
 
 .media-card-artwork {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 8px;
+    border-radius: 10px;
     object-fit: cover;
-    background: var(--hover-bg);
+    background: var(--surface-subtle);
     display: block;
+    transition: box-shadow 0.24s ease;
 }
 
 .media-card-title {
-    margin-top: 8px;
+    margin-top: 9px;
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    transition: color 0.15s ease;
 }
 
 .media-card-subtitle {
@@ -1168,16 +1417,35 @@ html[data-theme="dark"] .sheet-tag-popover {
  * 内部 Cover 的 width/height:100% 才有正确的参照，头像才会是正圆而不是椭圆。
  */
 .artist-avatar {
+    position: relative;
     width: 100%;
     aspect-ratio: 1;
     flex-shrink: 0;
     border-radius: 50%;
     overflow: hidden;
-    background: var(--hover-bg);
+    background: var(--surface-subtle);
+    transition: box-shadow 0.24s ease;
+}
+
+.artist-avatar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--cover-ring);
+    pointer-events: none;
+}
+
+.artist-avatar img {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .media-card:hover .artist-avatar {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--shadow-md);
+}
+
+.media-card:hover .artist-avatar img {
+    transform: scale(1.06);
 }
 
 .artist-name {
@@ -1214,13 +1482,15 @@ html[data-theme="dark"] .sheet-tag-popover {
 .playerbar-progress .slider-track {
     height: 2px;
     border-radius: 0;
-    transition: height 0.15s ease;
+    background: var(--divider);
+    transition: height 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease;
 }
 
 .playerbar-progress .slider-filled {
     border-radius: 0;
     /* 已播放部分：日落系彩色渐变，方向与播放方向相反（金→橙→粉→红），播放头一端是品牌红 */
     background: linear-gradient(270deg, #ec4141 0%, #ff6b9d 40%, #ff9a44 70%, #ffd93d 100%);
+    transition: box-shadow 0.16s ease;
 }
 
 /* 滑块始终白色，浅色背景下靠描边阴影保持可见。
@@ -1230,8 +1500,9 @@ html[data-theme="dark"] .sheet-tag-popover {
     width: 12px;
     height: 12px;
     background: #ffffff;
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
-    transition: top 0.15s, opacity 0.15s;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28), 0 0 0 3px var(--primary-soft);
+    transition: top 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, transform 0.16s ease;
 }
 
 /* 悬浮判定挂在整行（含下方 10px 缓冲区）而不是 slider 盒子本身：
@@ -1240,47 +1511,61 @@ html[data-theme="dark"] .sheet-tag-popover {
    hover 规则（轨道 5px）反盖 */
 .playerbar-progress-row:hover .playerbar-progress .slider-track,
 .playerbar-progress.slider.dragging .slider-track {
-    height: 6px;
+    height: 5px;
+    background: var(--active-bg);
+}
+
+.playerbar-progress-row:hover .playerbar-progress .slider-filled,
+.playerbar-progress.slider.dragging .slider-filled {
+    box-shadow: 0 0 10px var(--primary-glow);
 }
 
 .playerbar-progress-row:hover .playerbar-progress .slider-thumb,
 .playerbar-progress.slider.dragging .slider-thumb {
-    top: 5px;
+    top: 5.5px;
     opacity: 1;
+}
+
+.playerbar-progress.slider.dragging .slider-thumb {
+    transform: translate(-50%, -50%) scale(1.18);
 }
 
 .playerbar-progress-row:hover .playerbar-progress .slider-tooltip,
 .playerbar-progress.slider.dragging .slider-tooltip {
     opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 /* 时间气泡：跟随滑块，悬浮/拖动时显示 */
 .slider-tooltip {
     position: absolute;
-    bottom: calc(100% + 6px);
-    transform: translateX(-50%);
+    bottom: calc(100% + 8px);
+    transform: translateX(-50%) translateY(3px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s;
+    transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .slider:hover .slider-tooltip,
 .slider.dragging .slider-tooltip {
     opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 .playerbar-time-bubble {
     display: inline-block;
-    padding: 6px 18px;
-    border-radius: 18px;
-    /* 浅色主题白底黑字，深色主题黑底白字，随主题变量自动切换 */
-    background: var(--page-bg);
+    padding: 5px 14px;
+    border-radius: 999px;
+    /* 毛玻璃气泡：随明暗主题自适应 */
+    background: var(--surface-elevated);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
     color: var(--text-color);
-    border: 1px solid var(--divider);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--specular-top), var(--shadow-md);
     /* 圆体数字配等宽数距，时间读数更醒目 */
     font-family: "SF Pro Rounded", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -1288,21 +1573,71 @@ html[data-theme="dark"] .sheet-tag-popover {
 
 .playerbar-main-row {
     flex: 1;
-    display: flex;
+    /* 三列等权网格：左右各占 1fr、中间 auto，任何窗口宽度下播放主键始终严格居中 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    /* 高度 72 = 上下 8px 内边距 + 内容区 56；封面 46 居中后上下各余 5px，
-       视觉上与顶部进度条下方的留白对称 */
+    gap: 16px;
 }
 
 .playerbar-left {
-    /* 歌名右侧钉了 喜欢/评论 两个角标入口，左区加宽容纳（参考网易云布局） */
-    width: 400px;
-    /* 播放条内边距 16px + 这里 12px = 封面距窗口左缘 28px */
-    margin-left: 12px;
+    justify-self: start;
+    max-width: 100%;
+    margin-left: 8px;
     display: flex;
     align-items: center;
     gap: 14px;
     min-width: 0;
+}
+
+/* 黑胶盘外框（不参与旋转）：承载圆盘投影与悬停展开指示蒙层，
+   蒙层里的箭头不跟着唱片转，保持端正朝上/朝下 */
+.playerbar-disc-wrap {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+html[data-theme="dark"] .playerbar-disc-wrap {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.playerbar-left:hover .playerbar-disc-wrap.interactive {
+    transform: scale(1.04);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.playerbar-disc-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.42);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.playerbar-left:hover .playerbar-disc-wrap.interactive .playerbar-disc-overlay {
+    opacity: 1;
+}
+
+.playerbar-disc-chevron {
+    /* 详情页收起时箭头朝上（展开提示），打开后旋 180° 朝下（收起提示） */
+    transform: rotate(180deg);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.playerbar-disc-chevron.open {
+    transform: rotate(0deg);
 }
 
 /* 黑胶盘：60px 圆盘，封面全幅垫底，网易云裁出的黑胶圆环图叠在上面
@@ -1342,16 +1677,24 @@ html[data-theme="dark"] .sheet-tag-popover {
 
 .playerbar-info {
     min-width: 0;
+    flex: 0 1 auto;
+    max-width: 200px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
 }
 
 .playerbar-title {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 600;
-    max-width: 180px;
+    color: var(--text-color);
+    max-width: 100%;
+    transition: color 0.15s ease;
+}
+
+.playerbar-left:hover .playerbar-title {
+    color: var(--primary-text);
 }
 
 .playerbar-artist {
@@ -1360,7 +1703,7 @@ html[data-theme="dark"] .sheet-tag-popover {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 180px;
+    max-width: 100%;
 }
 
 /* ---------- 走马灯（超长歌名循环滚动） ---------- */
@@ -1392,53 +1735,77 @@ html[data-theme="dark"] .sheet-tag-popover {
 }
 
 .playerbar-center {
-    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 14px;
 }
 
 .playerbar-control-btn {
     background: transparent;
     border: none;
     cursor: pointer;
-    color: var(--text-color);
+    color: var(--text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px;
-    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 9px;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
 
 .playerbar-control-btn:hover {
     background: var(--hover-bg);
+    color: var(--text-color);
+}
+
+.playerbar-control-btn:active {
+    transform: scale(0.91);
+}
+
+.playerbar-skip-btn {
+    color: var(--text-color);
+}
+
+.playerbar-skip-btn:hover {
+    color: var(--primary-color);
 }
 
 .playerbar-play-btn {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: transparent;
-    border: 1.5px solid var(--text-color);
-    color: var(--text-color);
+    background: linear-gradient(145deg, #f85a5a 0%, var(--primary-color) 100%);
+    border: none;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    box-shadow: 0 4px 14px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.15s ease;
 }
 
 .playerbar-play-btn:hover {
-    transform: scale(1.06);
+    transform: scale(1.07);
+    filter: brightness(1.05);
+    box-shadow: 0 6px 18px var(--primary-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* 换歌/解析音源期间：播放键位置显示转圈，此时旧歌已经被停掉 */
+.playerbar-play-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px var(--primary-glow);
+}
+
+/* 换歌/解析音源期间：播放键位置显示白色转圈，在主题红圆钮上清晰可见 */
 .playerbar-spinner {
-    width: 13px;
-    height: 13px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
-    border: 2px solid var(--text-tertiary);
-    border-top-color: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
     animation: playerbar-spin 0.7s linear infinite;
 }
 
@@ -1457,17 +1824,19 @@ html[data-theme="dark"] .sheet-tag-popover {
 .playerbar-queue-hint {
     position: absolute;
     left: 50%;
-    bottom: calc(100% + 8px);
+    bottom: calc(100% + 10px);
     transform: translateX(-50%);
-    padding: 5px 9px;
-    border-radius: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
     background: var(--text-color);
     color: var(--page-bg);
     font-size: 12px;
+    font-weight: 500;
     line-height: 1.2;
     white-space: nowrap;
     pointer-events: none;
-    animation: playerbar-queue-hint-in 0.16s ease-out;
+    box-shadow: var(--shadow-md);
+    animation: playerbar-queue-hint-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .playerbar-queue-hint::after {
@@ -1483,49 +1852,80 @@ html[data-theme="dark"] .sheet-tag-popover {
 @keyframes playerbar-queue-hint-in {
     from {
         opacity: 0;
-        transform: translate(-50%, 4px);
+        transform: translate(-50%, 5px) scale(0.95);
     }
     to {
         opacity: 1;
-        transform: translate(-50%, 0);
+        transform: translate(-50%, 0) scale(1);
     }
 }
 
-/* 右侧按钮组：音质 / 喜欢 / 音量 / 更多（下载、收藏收进更多菜单）。
-   播放模式和歌单入口已经挪到中间那组，这里 300px 与左侧等宽，
-   中间一组才真正居中。 */
+/* 右侧按钮组：音质 / 桌面歌词 / 翻译 / 音量 / 收藏 / 更多（倍速、定时关闭、下载、音效收进更多菜单）。
+   父级 .playerbar-main-row 采用 1fr auto 1fr 三列网格，右侧贴右对齐即可与左侧自然对称。 */
 .playerbar-right {
-    width: 300px;
+    justify-self: end;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 5px;
 }
 
 /* 音质入口：播放栏右侧的文字徽标，点开选音质。
    当前音质立即生效（正在播的歌就地换源），与设置页的「默认音质」是同一份配置。 */
 .playerbar-quality {
-    background: transparent;
+    background: var(--surface-subtle);
     border: 1px solid var(--divider);
-    border-radius: 4px;
+    border-radius: 6px;
     color: var(--text-secondary);
     font-size: 11px;
+    font-weight: 600;
     line-height: 1;
-    padding: 4px 5px;
+    padding: 5px 7px;
+    margin-right: 2px;
     cursor: pointer;
     white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.playerbar-quality[data-quality="super"] {
+    color: #c88d2c;
+    border-color: rgba(212, 154, 58, 0.42);
+    background: rgba(212, 154, 58, 0.1);
+}
+
+html[data-theme="dark"] .playerbar-quality[data-quality="super"] {
+    color: #e6b45c;
+    border-color: rgba(230, 180, 92, 0.36);
+    background: rgba(230, 180, 92, 0.12);
 }
 
 .playerbar-quality:hover {
     color: var(--text-color);
-    border-color: var(--text-tertiary);
+    border-color: var(--glass-border);
     background: var(--hover-bg);
+}
+
+.playerbar-quality[data-quality="super"]:hover {
+    color: #b57b1c;
+    border-color: rgba(212, 154, 58, 0.65);
+    background: rgba(212, 154, 58, 0.16);
+}
+
+html[data-theme="dark"] .playerbar-quality[data-quality="super"]:hover {
+    color: #f2c777;
+    border-color: rgba(230, 180, 92, 0.55);
+    background: rgba(230, 180, 92, 0.18);
+}
+
+.playerbar-quality:active {
+    transform: scale(0.95);
 }
 
 /* 无缝切换音质中：新音质在后台预缓冲、播放不受影响，徽标亮主题色呼吸提示 */
 .playerbar-quality.swapping {
     color: var(--primary-color);
-    border-color: var(--primary-color);
+    border-color: var(--primary-border);
+    background: var(--primary-soft);
     animation: playerbar-quality-swapping 1.2s ease-in-out infinite;
 }
 
@@ -1539,8 +1939,8 @@ html[data-theme="dark"] .sheet-tag-popover {
     }
 }
 
-/* 音量入口：悬浮图标在上方弹出竖向音量面板（参考网易云）。面板整个悬于按钮上方、
-   中间留 6px 缝，靠向下的小箭头补上，鼠标从图标滑进面板不会中途丢 :hover */
+/* 音量入口：悬浮图标在上方弹出竖向音量面板（参考网易云）。面板悬于按钮上方、
+   中间靠透明 ::before 桥接，鼠标从图标滑进面板顺滑且绝不丢 :hover */
 .playerbar-volume-entry {
     position: relative;
     display: flex;
@@ -1548,23 +1948,43 @@ html[data-theme="dark"] .sheet-tag-popover {
 
 .playerbar-volume-pop {
     position: absolute;
-    bottom: calc(100% + 6px);
+    bottom: calc(100% + 10px);
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) translateY(5px) scale(0.96);
     z-index: 10;
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
-    padding: 14px 10px 10px;
-    background: var(--page-bg);
-    border: 1px solid var(--divider);
-    border-radius: 10px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+    padding: 14px 11px 11px;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: var(--specular-top), var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.18s;
+}
+
+/* 透明悬停桥接层：填满面板与按钮间的 10px 间隙，防止光标移入时意外关闭 */
+.playerbar-volume-pop::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    top: 100%;
+    height: 14px;
 }
 
 .playerbar-volume-entry:hover .playerbar-volume-pop {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0) scale(1);
+    transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
 }
 
 /* 向下的小箭头：菱形下半截探出面板底边，描边方向与旋转角对应 */
@@ -1575,17 +1995,19 @@ html[data-theme="dark"] .sheet-tag-popover {
     left: 50%;
     width: 10px;
     height: 10px;
-    background: var(--page-bg);
-    border-right: 1px solid var(--divider);
-    border-bottom: 1px solid var(--divider);
+    background: var(--surface-elevated);
+    border-right: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
     transform: translateX(-50%) translateY(-50%) rotate(45deg);
 }
 
 /* 百分比占位固定宽：面板宽度由内容撑开，不锁住的话「8%」和「100%」会让面板跟着变宽变窄 */
 .playerbar-volume-value {
-    min-width: 32px;
+    min-width: 34px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
     color: var(--text-secondary);
 }
@@ -1596,7 +2018,7 @@ html[data-theme="dark"] .sheet-tag-popover {
     background: linear-gradient(
         180deg,
         var(--primary-color),
-        color-mix(in srgb, var(--primary-color) 65%, #ffffff)
+        color-mix(in srgb, var(--primary-color) 62%, #ff9a76)
     );
 }
 
@@ -1604,7 +2026,8 @@ html[data-theme="dark"] .sheet-tag-popover {
     width: 12px;
     height: 12px;
     background: #ffffff;
-    box-shadow: 0 0 3px rgba(0, 0, 0, 0.35);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
     opacity: 1;
 }
 
@@ -1701,6 +2124,7 @@ html[data-theme="dark"] .sheet-tag-popover {
     z-index: 100;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     /* 收起态整页沉到播放栏后方（播放栏 z-index: 101 正好盖住它）：
        展开时整页上移进场，收起时整页下移退场；
        visibility 延迟到退场过渡结束才隐藏，退场过程中页面保持可见 */
@@ -1717,10 +2141,59 @@ html[data-theme="dark"] .sheet-tag-popover {
     transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
 }
 
+/* 封面动态弥散氛围层：铺满歌词页底层，随明暗主题自动柔化，保证文字始终高对比可读 */
+.music-detail-backdrop {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+        circle at 28% 48%,
+        color-mix(in srgb, var(--primary-color) 8%, transparent) 0%,
+        transparent 62%
+    );
+}
+
+.music-detail-backdrop-img {
+    position: absolute;
+    inset: -14%;
+    width: 128%;
+    height: 128%;
+    object-fit: cover;
+    filter: blur(76px) saturate(1.55);
+    opacity: 0.24;
+    transform: translateZ(0);
+    transition: opacity 0.6s ease;
+}
+
+html[data-theme="dark"] .music-detail-backdrop-img {
+    filter: blur(84px) saturate(1.45) brightness(0.72);
+    opacity: 0.44;
+}
+
+.music-detail-backdrop-wash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 28% 46%,
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(255, 255, 255, 0.84) 72%
+    );
+}
+
+html[data-theme="dark"] .music-detail-backdrop-wash {
+    background: radial-gradient(
+        ellipse at 28% 46%,
+        rgba(18, 18, 22, 0.36) 0%,
+        rgba(15, 15, 19, 0.84) 74%
+    );
+}
+
 /* 播放列表面板等小幅上浮进场仍在用的关键帧 */
 @keyframes slide-up {
     from {
-        transform: translateY(30px);
+        transform: translateY(24px);
         opacity: 0;
     }
     to {
@@ -1732,7 +2205,7 @@ html[data-theme="dark"] .sheet-tag-popover {
 /* 右侧抽屉（播放列表面板）的入场动线 */
 @keyframes slide-in-right {
     from {
-        transform: translateX(24px);
+        transform: translateX(28px);
         opacity: 0;
     }
     to {
@@ -1742,29 +2215,64 @@ html[data-theme="dark"] .sheet-tag-popover {
 }
 
 .music-detail-body {
+    position: relative;
+    z-index: 1;
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     /* 间距与留白随窗口宽度伸缩 */
-    gap: clamp(32px, 6vw, 96px);
-    padding: 24px clamp(32px, 6vw, 96px);
+    gap: clamp(36px, 6.5vw, 100px);
+    padding: 36px clamp(32px, 6vw, 96px) 24px;
     min-height: 0;
 }
 
-/* 封面随窗口宽度伸缩，限制最大尺寸 */
-/* 详情页大封面 = 放大版黑胶盘，与底部播放栏同一张网易云圆环图叠加，
-   结构一致：封面全幅垫底 + ::after 叠环图，播放时缓慢旋转 */
-.music-detail-cover-wrap {
+/* 黑胶唱盘整体容器（容纳唱片与金属唱针，按窗口宽度等比缩放） */
+.music-detail-turntable {
     position: relative;
-    width: clamp(240px, 38vw, 480px);
+    width: clamp(236px, 34vw, 420px);
     aspect-ratio: 1;
     flex-shrink: 0;
-    /* 圆角只为了让投影呈圆形，容器本身无背景 */
+}
+
+/* 精致金属唱针：枢轴锚定在唱片正上方略偏右，播放时稳稳落入黑胶沟槽，暂停时抬起归位 */
+.music-detail-tonearm {
+    position: absolute;
+    top: -16%;
+    left: 48%;
+    width: 27.5%;
+    z-index: 2;
+    pointer-events: none;
+    transform-origin: 19.6% 12.2%;
+    transform: rotate(-32deg);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+    transition: transform 0.65s cubic-bezier(0.32, 0.96, 0.48, 1);
+}
+
+.music-detail-tonearm.playing {
+    transform: rotate(-5deg);
+}
+
+.music-detail-tonearm svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 详情页大封面 = 放大版黑胶盘，与底部播放栏同一张网易云圆环图叠加，
+   结构一致：封面全幅垫底 + ::after 叠环图，外围辅以一层柔和毛玻璃光环，播放时缓慢旋转 */
+.music-detail-cover-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 0 0 11px rgba(0, 0, 0, 0.045), 0 24px 58px rgba(0, 0, 0, 0.22);
     animation: playerbar-cover-spin 40s linear infinite;
     animation-play-state: paused;
+}
+
+html[data-theme="dark"] .music-detail-cover-wrap {
+    box-shadow: 0 0 0 11px rgba(255, 255, 255, 0.065), 0 28px 68px rgba(0, 0, 0, 0.58);
 }
 
 .music-detail-cover-wrap::after {
@@ -1799,18 +2307,37 @@ html[data-theme="dark"] .sheet-tag-popover {
 }
 
 .music-detail-title {
-    font-size: clamp(22px, 2.6vw, 34px);
+    font-size: clamp(22px, 2.3vw, 30px);
     font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
     text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .music-detail-artist {
     color: var(--text-secondary);
-    margin: 6px 0 20px;
+    font-size: 13.5px;
+    margin: 6px 0 22px;
+    padding: 3px 12px;
+    border-radius: 999px;
     text-align: center;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.16s ease, background 0.16s ease;
 }
 
-/* 歌词滚动容器的外层：时间胶囊钉在这里的右侧，不随歌词滚动 */
+.music-detail-artist:hover {
+    color: var(--primary-text);
+    background: var(--hover-bg);
+}
+
+/* 歌词滚动容器的外层：时间胶囊与准星细线钉在这里的右侧，不随歌词滚动 */
 .music-detail-lyric-wrap {
     position: relative;
     width: 100%;
@@ -1827,8 +2354,8 @@ html[data-theme="dark"] .sheet-tag-popover {
     text-align: center;
     font-size: 15px;
     color: var(--text-secondary);
-    mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
-    -webkit-mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
     /* 隐藏滚动条，保留滚动（自动跟随/手动滚动） */
     scrollbar-width: none;
 }
@@ -1848,18 +2375,20 @@ html[data-theme="dark"] .sheet-tag-popover {
 .lyric-line {
     /* 行高固定：激活行放大字号时占位高度不变，居中位置才不会漂 */
     line-height: 24px;
-    padding: 8px 0;
-    transition: color 0.2s;
+    padding: 9px 12px;
+    opacity: 0.58;
+    transition: color 0.28s ease, opacity 0.28s ease, font-size 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     cursor: default;
 }
 
 /* 译文行：只有插件返回了翻译歌词才有，字号小一档弱化显示 */
 .lyric-translation {
     font-size: 13px;
-    line-height: 18px;
-    margin-top: 2px;
+    line-height: 19px;
+    margin-top: 3px;
     color: var(--text-tertiary);
     font-weight: 400;
+    transition: color 0.24s ease;
 }
 
 .lyric-line.active .lyric-translation {
@@ -1868,22 +2397,42 @@ html[data-theme="dark"] .sheet-tag-popover {
 
 .lyric-line.active {
     color: var(--text-color);
-    font-size: 20px;
-    font-weight: 600;
+    opacity: 1;
+    font-size: 21px;
+    font-weight: 700;
 }
 
 /* 滚动浏览歌词时，播放位置那行用主题色同时点亮（亮白高亮留给滚动位置）；
    两行重合时颜色以主题色为准，字号仍随高亮放大。规则须排在 .active 之后 */
 .lyric-line.playing {
     color: var(--primary-color);
-    font-weight: 600;
+    opacity: 1;
+    font-weight: 700;
 }
 
 /* 译文跟随原文的激活态：字号保持小一档不抢焦点，颜色跟上。
    playing 规则排在 active 之后，两态重合时主题色胜出 */
 .lyric-line.playing .lyric-translation {
-    color: color-mix(in srgb, var(--primary-color) 75%, transparent);
+    color: color-mix(in srgb, var(--primary-color) 78%, transparent);
     font-weight: 500;
+}
+
+/* 手动滚动歌词时的水平准星细线，视觉引导对准中间高亮句 */
+.lyric-seek-guide {
+    position: absolute;
+    left: 0;
+    right: 68px;
+    top: 50%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--text-color) 18%, transparent) 22%,
+        color-mix(in srgb, var(--text-color) 18%, transparent) 85%,
+        transparent 100%
+    );
+    pointer-events: none;
+    z-index: 1;
 }
 
 /* 滑动歌词时钉在歌词区右侧：滚动位置那行的起始时间（网易云样式），点击跳到该句 */
@@ -1894,56 +2443,60 @@ html[data-theme="dark"] .sheet-tag-popover {
     transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    padding: 3px 10px;
-    border: 1px solid color-mix(in srgb, var(--text-color) 25%, transparent);
+    gap: 4px;
+    padding: 4px 11px;
+    border: 1px solid var(--glass-border);
     border-radius: 999px;
-    background: transparent;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
     color: var(--text-color);
+    box-shadow: var(--shadow-sm);
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 400;
+    font-size: 12.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     line-height: 16px;
     cursor: pointer;
-    z-index: 1;
-    transition: background 0.15s, border-color 0.15s;
+    z-index: 2;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
 }
 
 .lyric-time-pill:hover {
-    background: color-mix(in srgb, var(--text-color) 16%, transparent);
-    border-color: color-mix(in srgb, var(--text-color) 40%, transparent);
-}
-
-.music-detail-title {
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.music-detail-artist {
-    color: var(--text-secondary);
-    margin: 6px 0 20px;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.04);
 }
 
 /* ---------- 搜索页 ---------- */
 .search-tabs {
     display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 6px;
+    margin-bottom: 18px;
 }
 
 .search-tab {
     padding: 6px 16px;
-    border-radius: 16px;
-    border: none;
+    border-radius: 999px;
+    border: 1px solid transparent;
     background: transparent;
     color: var(--text-secondary);
     font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.search-tab:hover:not(.active) {
+    background: var(--hover-bg);
+    color: var(--text-color);
 }
 
 .search-tab.active {
-    background: var(--active-bg);
-    color: var(--text-color);
+    background: var(--primary-soft);
+    border-color: var(--primary-border);
+    color: var(--primary-text);
     font-weight: 600;
 }
 
@@ -1951,14 +2504,60 @@ html[data-theme="dark"] .sheet-tag-popover {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: transparent;
+    background: var(--surface-subtle);
     border: 1px solid var(--divider);
-    border-radius: 8px;
-    padding: 0 12px;
-    width: 240px;
+    border-radius: 999px;
+    padding: 0 13px;
+    width: 256px;
     -webkit-app-region: no-drag;
     /* 搜索历史面板的定位锚点 */
     position: relative;
+    transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.search-input-wrap:hover {
+    border-color: var(--glass-border);
+    background: var(--hover-bg);
+}
+
+.search-input-wrap:focus-within {
+    width: 292px;
+    background: var(--page-bg);
+    border-color: var(--primary-border);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.search-input-icon {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    transition: color 0.16s ease;
+}
+
+.search-input-wrap:focus-within .search-input-icon {
+    color: var(--primary-color);
+}
+
+.search-input-clear {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--active-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+.search-input-clear:hover {
+    background: var(--text-tertiary);
+    color: var(--page-bg);
+}
+
+.search-input-clear:active {
+    transform: scale(0.9);
 }
 
 .search-input-wrap input {
@@ -1971,36 +2570,48 @@ html[data-theme="dark"] .sheet-tag-popover {
     width: 100%;
 }
 
+.search-input-wrap input::placeholder {
+    color: var(--text-tertiary);
+}
+
 /* ---------- 搜索历史面板（搜索框下拉） ---------- */
 .search-history-panel {
     position: absolute;
-    top: calc(100% + 8px);
-    /* 左边缘对齐标题栏里的「后退」按钮：按钮宽 32 + 标题栏 gap 6，往回退这么多即可 */
-    left: calc(-1 * (32px + 6px));
-    /* 面板比 240px 的输入框宽得多，但窗口很窄时不能顶出边界 */
+    top: calc(100% + 10px);
+    /* 左边缘对齐标题栏里的「后退」按钮：按钮宽 32 + 标题栏 gap 8，往回退这么多即可 */
+    left: calc(-1 * (32px + 8px));
+    /* 面板比输入框宽得多，但窗口很窄时不能顶出边界 */
     width: 460px;
     max-width: calc(100vw - 240px);
     z-index: 250;
-    background: var(--page-bg);
-    border: 1px solid var(--divider);
-    border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-    padding: 14px 16px 18px;
-    animation: fade-in 0.14s ease;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    box-shadow: var(--specular-top), var(--shadow-lg);
+    padding: 16px 18px 18px;
+    animation: popover-in 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     /* 面板落在标题栏拖拽区下方，必须显式解除拖拽，否则整块区域点不动 */
     -webkit-app-region: no-drag;
 }
 
-/* 深色下 --page-bg 和页面底色同值，面板会糊在内容里，抬一档底色把它托起来 */
-html[data-theme="dark"] .search-history-panel {
-    background: #242424;
+@keyframes popover-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .search-history-head {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .search-history-title {
@@ -2017,8 +2628,8 @@ html[data-theme="dark"] .search-history-panel {
 }
 
 .search-history-clear {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     border-radius: 6px;
     display: inline-flex;
     align-items: center;
@@ -2065,17 +2676,20 @@ html[data-theme="dark"] .search-history-panel {
     max-width: 200px;
     height: 32px;
     padding: 0 14px;
-    border-radius: 16px;
-    background: var(--hover-bg);
+    border-radius: 999px;
+    border: 1px solid var(--divider);
+    background: var(--surface-subtle);
     color: var(--text-color);
     font-size: 13px;
     line-height: 1;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
 }
 
 .search-history-chip:hover {
-    background: var(--active-bg);
+    background: var(--hover-bg);
+    border-color: var(--glass-border);
+    transform: translateY(-1px);
 }
 
 /* 关键词过长时省略，避免单个 chip 撑满一行 */
@@ -2134,6 +2748,8 @@ html[data-theme="dark"] .search-history-panel {
     position: fixed;
     inset: 0;
     background: var(--mask);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     /* 高于播放列表面板（210）：在队列面板里点收藏/下载，弹窗必须压在队列之上，
        否则面板盖住遮罩、弹窗只露半截。队列面板自己的遮罩单独按 inline 压低 */
     z-index: 220;
@@ -2146,9 +2762,125 @@ html[data-theme="dark"] .search-history-panel {
     -webkit-app-region: no-drag;
 }
 
-/* 播放列表面板：top:0 起、右上角关闭按钮正落在标题栏拖拽区内，同样需要 no-drag */
+/* 播放列表面板（右侧毛玻璃抽屉）：top:0 起、停在底部播放条上方 */
 .play-queue-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: calc(100% - var(--playerbar-height));
+    width: 344px;
+    border-radius: 16px 0 0 16px;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border-left: 1px solid var(--glass-border);
+    box-shadow: var(--specular-top), -12px 0 40px rgba(0, 0, 0, 0.16);
+    z-index: 210;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slide-in-right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     -webkit-app-region: no-drag;
+}
+
+html[data-theme="dark"] .play-queue-panel {
+    box-shadow: var(--specular-top), -16px 0 48px rgba(0, 0, 0, 0.48);
+}
+
+.play-queue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 16px 12px;
+    flex-shrink: 0;
+}
+
+.play-queue-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 15.5px;
+    letter-spacing: -0.01em;
+}
+
+.play-queue-count {
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--divider);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.play-queue-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 10px 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.play-queue-footer {
+    padding: 11px 16px;
+    border-top: 1px solid var(--divider);
+    background: color-mix(in srgb, var(--surface-subtle) 65%, transparent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+.play-queue-now {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+}
+
+.play-queue-confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.play-queue-action {
+    border: none;
+    background: transparent;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.play-queue-action:hover {
+    background: var(--hover-bg);
+    color: var(--text-color);
+}
+
+.play-queue-action.danger {
+    color: var(--primary-text);
+}
+
+.play-queue-action.danger:hover {
+    background: var(--primary-soft);
+}
+
+.play-queue-action.muted {
+    color: var(--text-tertiary);
 }
 
 /* 队列行：序号 / 封面 / 标题+歌手 / 时长 / 移除。整行可拖（与侧边栏歌单同交互），
@@ -2158,13 +2890,22 @@ html[data-theme="dark"] .search-history-panel {
     align-items: center;
     gap: 8px;
     height: 40px;
-    padding: 4px 6px;
-    border-radius: 8px;
+    padding: 4px 8px;
+    border-radius: 9px;
     cursor: pointer;
+    transition: background 0.14s ease;
 }
 
 .queue-row:hover {
     background: var(--hover-bg);
+}
+
+.queue-row.playing {
+    background: var(--primary-soft);
+}
+
+.queue-row.playing:hover {
+    background: color-mix(in srgb, var(--primary-color) 15%, transparent);
 }
 
 .queue-row:hover .music-action-btn {
@@ -2173,8 +2914,8 @@ html[data-theme="dark"] .search-history-panel {
 
 /* 拖动中：抬起浮起 + 抓取光标（与 .sidebar-item.dragging 同视觉） */
 .queue-row.dragging {
-    background: var(--hover-bg);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    background: var(--surface-elevated);
+    box-shadow: var(--shadow-md);
     cursor: grabbing;
 }
 
@@ -2191,7 +2932,8 @@ html[data-theme="dark"] .search-history-panel {
 }
 
 .queue-row.playing .queue-row-title {
-    color: var(--primary-color);
+    color: var(--primary-text);
+    font-weight: 600;
 }
 
 .queue-row-info {
@@ -2204,6 +2946,7 @@ html[data-theme="dark"] .search-history-panel {
 
 .queue-row-title {
     font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2231,10 +2974,10 @@ html[data-theme="dark"] .search-history-panel {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: background 0.15s, color 0.15s;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .play-queue-close:hover {
@@ -2248,35 +2991,43 @@ html[data-theme="dark"] .search-history-panel {
 }
 
 .panel-body {
-    background: var(--page-bg);
-    border-radius: 12px 12px 0 0;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--specular-top), var(--shadow-lg);
+    border-radius: 16px 16px 0 0;
     width: 480px;
     max-height: 60vh;
-    padding: 20px;
+    padding: 22px;
     margin-bottom: var(--playerbar-height);
     overflow-y: auto;
-    animation: slide-up 0.22s ease;
+    animation: slide-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .context-menu {
     position: fixed;
     z-index: 300;
-    background: var(--page-bg);
-    border-radius: 8px;
-    padding: 6px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
-    border: 1px solid var(--divider);
-    min-width: 160px;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: var(--specular-top), var(--shadow-lg);
+    border: 1px solid var(--glass-border);
+    min-width: 164px;
+    animation: popover-in 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .context-menu-item {
-    padding: 8px 12px;
-    border-radius: 6px;
+    padding: 8px 11px;
+    border-radius: 7px;
     font-size: 13px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 8px;
+    transition: background 0.12s ease, color 0.12s ease;
 }
 
 .context-menu-item:hover {
@@ -2300,22 +3051,32 @@ html[data-theme="dark"] .search-history-panel {
     z-index: 400;
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
     pointer-events: none;
 }
 
 .toast-item {
-    background: var(--text-color);
-    color: var(--page-bg);
-    padding: 10px 20px;
-    border-radius: 8px;
+    background: rgba(24, 24, 28, 0.9);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    color: #f4f4f6;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 9px 20px;
+    border-radius: 999px;
     font-size: 13px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-    animation: fade-in 0.2s ease;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    animation: popover-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
     align-items: center;
     gap: 12px;
     max-width: 560px;
+}
+
+html[data-theme="dark"] .toast-item {
+    background: rgba(44, 44, 50, 0.92);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 /* toast 里的动作按钮（如「查看更新」）：与文字同色，点击后整条消失 */
@@ -2354,18 +3115,22 @@ html[data-theme="dark"] .search-history-panel {
 /* ---------- 详情页头部 ---------- */
 .media-header {
     display: flex;
-    gap: 24px;
-    padding: 32px 0 20px;
+    gap: 26px;
+    padding: 28px 0 22px;
     -webkit-app-region: no-drag;
 }
 
 .media-header-artwork {
-    width: 180px;
-    height: 180px;
-    border-radius: 10px;
+    width: 184px;
+    height: 184px;
+    border-radius: 14px;
     object-fit: cover;
     flex-shrink: 0;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 0 0 1px var(--cover-ring);
+}
+
+html[data-theme="dark"] .media-header-artwork {
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .media-header-info {
@@ -2376,8 +3141,10 @@ html[data-theme="dark"] .search-history-panel {
 }
 
 .media-header-title {
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
     margin-bottom: 10px;
 }
 
@@ -2388,9 +3155,10 @@ html[data-theme="dark"] .search-history-panel {
 }
 
 .media-header-desc {
-    font-size: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
     color: var(--text-tertiary);
-    margin: 8px 0 12px;
+    margin: 6px 0 14px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -2399,13 +3167,21 @@ html[data-theme="dark"] .search-history-panel {
 
 .media-header-actions {
     display: flex;
+    align-items: center;
     gap: 10px;
     margin-top: auto;
 }
 
-/* 头部「…」更多菜单按钮：方一点，和并排的文字按钮区分 */
+.media-header-actions .btn-primary,
+.media-header-actions .btn-ghost {
+    border-radius: 999px;
+    padding: 8px 20px;
+}
+
+/* 头部「…」更多菜单按钮：圆润紧凑，与并排的胶囊按钮协调 */
+.media-header-actions .media-header-more,
 .media-header-more {
-    padding: 7px 10px;
+    padding: 8px 11px;
 }
 
 /* ---------- 设置页 ---------- */
@@ -2414,23 +3190,29 @@ html[data-theme="dark"] .search-history-panel {
 }
 
 .settings-group-title {
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     color: var(--text-tertiary);
-    margin-bottom: 8px;
+    margin: 0 0 8px 4px;
 }
 
 .settings-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    background: var(--page-bg);
-    border-radius: 8px;
-    margin-bottom: 2px;
+    gap: 16px;
+    padding: 13px 16px;
+    background: var(--surface-card);
+    border: 1px solid var(--divider);
+    border-radius: 11px;
+    margin-bottom: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .settings-item:hover {
     background: var(--hover-bg);
+    border-color: var(--glass-border);
 }
 
 /* 「已记忆的播放进度」右侧的清除按钮：没有记录时禁用（全局 .btn-ghost 没定义禁用态） */
@@ -2445,19 +3227,22 @@ html[data-theme="dark"] .search-history-panel {
 
 .settings-item-label {
     font-size: 14px;
+    font-weight: 500;
 }
 
 .settings-item-desc {
     font-size: 12px;
     color: var(--text-tertiary);
+    margin-top: 2px;
 }
 
 /* ---------- 缓存管理 ---------- */
 .cache-panel {
-    background: var(--page-bg);
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 2px;
+    background: var(--surface-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 6px;
 }
 
 .cache-summary {
@@ -2582,40 +3367,55 @@ html[data-theme="dark"] .search-history-panel {
 .segment {
     display: flex;
     background: var(--hover-bg);
-    border-radius: 7px;
+    border: 1px solid var(--divider);
+    border-radius: 9px;
     padding: 2px;
+    gap: 2px;
 }
 
 .segment-item {
-    padding: 4px 14px;
-    border-radius: 5px;
+    padding: 5px 14px;
+    border-radius: 7px;
     border: none;
     background: transparent;
     color: var(--text-secondary);
     font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.segment-item:hover:not(.active) {
+    color: var(--text-color);
 }
 
 .segment-item.active {
     background: var(--page-bg);
     color: var(--text-color);
     font-weight: 600;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="dark"] .segment-item.active {
+    background: rgba(255, 255, 255, 0.13);
 }
 
 .text-input {
     border: 1px solid var(--divider);
-    border-radius: 7px;
-    padding: 6px 10px;
+    border-radius: 9px;
+    padding: 7px 11px;
     font-size: 13px;
-    background: transparent;
+    background: var(--surface-subtle);
     color: var(--text-color);
     outline: none;
     width: 220px;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .text-input:focus {
-    border-color: var(--primary-color);
+    background: var(--page-bg);
+    border-color: var(--primary-border);
+    box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
 .empty-hint {
@@ -2658,20 +3458,27 @@ html[data-theme="dark"] .search-history-panel {
 
 /* 插件卡片：紧凑单行化布局，高度尽量向列表行靠拢 */
 .plugin-card {
+    background: var(--surface-card);
     border: 1px solid var(--divider);
-    border-radius: 10px;
-    padding: 10px 14px;
+    border-radius: 11px;
+    padding: 11px 15px;
     margin-bottom: 8px;
     display: flex;
     gap: 12px;
     align-items: center;
     cursor: grab;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plugin-card:hover {
+    background: var(--hover-bg);
+    border-color: var(--glass-border);
 }
 
 /* 拖动中的卡片：抬起感（与侧边栏歌单行一致） */
 .plugin-card.dragging {
-    background: var(--hover-bg);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    background: var(--surface-elevated);
+    box-shadow: var(--shadow-md);
     cursor: grabbing;
 }
 
@@ -2851,15 +3658,19 @@ html[data-theme="dark"] .search-history-panel {
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
     background: transparent;
     border: none;
     cursor: pointer;
     color: var(--text-tertiary);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1;
-    padding: 6px;
-    border-radius: 6px;
+    padding: 0;
+    border-radius: 9px;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
 
 .playerbar-lyrics-toggle:hover {
@@ -2867,54 +3678,32 @@ html[data-theme="dark"] .search-history-panel {
     color: var(--text-color);
 }
 
+.playerbar-lyrics-toggle:active {
+    transform: scale(0.92);
+}
+
 .playerbar-lyrics-toggle.on {
     color: var(--primary-color);
+    background: var(--primary-soft);
+}
+
+.playerbar-lyrics-toggle.on:hover {
+    color: var(--primary-color);
+    background: color-mix(in srgb, var(--primary-color) 16%, transparent);
 }
 
 .playerbar-lyrics-badge {
     position: absolute;
-    right: -3px;
-    bottom: -1px;
-    font-size: 8px;
+    right: 0;
+    bottom: 1px;
+    font-size: 7.5px;
     font-weight: 700;
     line-height: 1;
-    padding: 2px 3px;
+    padding: 1.5px 3px;
     border-radius: 4px;
     background: var(--primary-color);
     color: #ffffff;
-}
-
-/* 音效入口：与「词/文」同尺寸的图标按钮，开启时亮主色 + ON 角标 */
-.playerbar-effect-entry {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.playerbar-effect-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: var(--text-tertiary);
-    line-height: 1;
-    padding: 6px;
-    border-radius: 6px;
-}
-
-.playerbar-effect-btn:hover {
-    background: var(--hover-bg);
-    color: var(--text-color);
-}
-
-.playerbar-effect-btn.on {
-    color: var(--primary-color);
-}
-
-.playerbar-effect-btn.on:hover {
-    color: var(--primary-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 /* 悬浮窗本体（独立透明置顶窗口）：深色胶囊，与主题无关，整体可拖动 */
@@ -2930,8 +3719,12 @@ body.in-desktop-lyrics-window {
     align-items: center;
     gap: 14px;
     padding: 0 18px 0 22px;
-    background: rgba(18, 18, 20, 0.88);
-    border-radius: 14px;
+    background: rgba(18, 18, 22, 0.86);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
     /* 无边框窗口的拖拽区：胶囊整体随手拖，按钮单独排除 */
     -webkit-app-region: drag;
     cursor: default;
@@ -3432,11 +4225,13 @@ body.in-desktop-lyrics-window {
     max-height: calc(100vh - 100px);
     display: flex;
     flex-direction: column;
-    background: var(--page-bg);
-    border: 1px solid var(--divider);
-    border-radius: 12px;
-    box-shadow: 0 18px 56px rgba(0, 0, 0, 0.3);
-    animation: fade-in 0.18s ease;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--specular-top), var(--shadow-lg);
+    animation: popover-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: hidden;
 }
 
@@ -3981,6 +4776,12 @@ body.in-desktop-lyrics-window {
     left: 24px;
     width: 36px;
     height: 36px;
+    border-radius: 10px;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
     z-index: 3;
 }
 
@@ -3991,6 +4792,12 @@ body.in-desktop-lyrics-window {
     right: 24px;
     width: 36px;
     height: 36px;
+    border-radius: 10px;
+    background: var(--surface-elevated);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-sm);
     z-index: 3;
 }
 
@@ -4001,16 +4808,22 @@ body.in-desktop-lyrics-window {
     margin: 0 auto;
     max-width: min(46vw, 480px);
     padding: 5px 14px 5px 6px;
-    border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
+    border: 1px solid var(--glass-border);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--text-color) 7%, transparent);
+    background: var(--surface-elevated);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: var(--shadow-sm);
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
     user-select: none;
 }
 
 .music-detail-pill:hover {
-    background: color-mix(in srgb, var(--text-color) 12%, transparent);
+    background: var(--hover-bg);
+    border-color: var(--primary-border);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
 }
 
 .music-detail-pill-title {
@@ -4028,7 +4841,7 @@ body.in-desktop-lyrics-window {
 .playerbar-counts {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     flex-shrink: 0;
 }
 
@@ -4039,11 +4852,11 @@ body.in-desktop-lyrics-window {
     flex-shrink: 0;
     background: none;
     border: none;
-    padding: 6px;
-    border-radius: 6px;
+    padding: 6px 7px;
+    border-radius: 9px;
     color: var(--text-secondary);
     cursor: pointer;
-    transition: color 0.15s, background 0.15s;
+    transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
 }
 
 .playerbar-count-btn:hover {
@@ -4051,17 +4864,51 @@ body.in-desktop-lyrics-window {
     background: var(--hover-bg);
 }
 
+.playerbar-count-btn:active {
+    transform: scale(0.92);
+}
+
+.playerbar-count-btn.liked .playerbar-heart-icon {
+    color: var(--primary-color);
+}
+
+.playerbar-count-btn.liked:hover {
+    background: var(--primary-soft);
+}
+
+.playerbar-count-btn.pop .playerbar-heart-icon {
+    animation: playerbar-heart-pop 0.34s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+
+@keyframes playerbar-heart-pop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.32);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
 .playerbar-count-badge {
-    font-size: 10px;
+    font-size: 10.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     line-height: 12px;
     color: var(--text-tertiary);
     margin-left: 3px;
     white-space: nowrap;
-    transition: color 0.15s;
+    transition: color 0.15s ease;
 }
 
 .playerbar-count-btn:hover .playerbar-count-badge {
     color: var(--text-color);
+}
+
+.playerbar-count-btn.liked .playerbar-count-badge {
+    color: var(--primary-text);
 }
 
 /* ---------- 整页评论区（网易云桌面端样式） ---------- */
@@ -4364,22 +5211,26 @@ body.in-desktop-lyrics-window {
     align-items: center;
     gap: 6px;
     padding: 9px 22px;
-    border: none;
+    border: 1px solid var(--glass-border);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--text-color) 10%, transparent);
-    backdrop-filter: blur(8px);
+    background: var(--surface-elevated);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
     font-family: inherit;
     font-size: 13.5px;
+    font-weight: 500;
     color: var(--text-color);
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-    transition: background 0.15s, transform 0.15s;
+    box-shadow: var(--specular-top), var(--shadow-md);
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     z-index: 2;
 }
 
 .cmt-publish-pill:hover {
-    background: color-mix(in srgb, var(--text-color) 16%, transparent);
-    transform: translateX(-50%) scale(1.03);
+    border-color: var(--primary-border);
+    color: var(--primary-text);
+    transform: translateX(-50%) translateY(-1px) scale(1.02);
+    box-shadow: var(--specular-top), var(--shadow-lg);
 }
 
 /* 评论页「切歌提示」悬浮条：浏览评论时切了歌，评论区不自动跟切（仍停留在
@@ -4394,22 +5245,25 @@ body.in-desktop-lyrics-window {
     gap: 6px;
     max-width: min(70vw, 520px);
     padding: 8px 18px;
-    border: none;
+    border: 1px solid var(--primary-border);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--text-color) 10%, transparent);
-    backdrop-filter: blur(8px);
+    background: var(--surface-elevated);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
     font-family: inherit;
     font-size: 13px;
-    color: var(--text-color);
+    font-weight: 500;
+    color: var(--primary-text);
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-    transition: background 0.15s, transform 0.15s;
+    box-shadow: var(--specular-top), var(--shadow-md);
+    transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     z-index: 3;
 }
 
 .cmt-switch-tip:hover {
-    background: color-mix(in srgb, var(--text-color) 16%, transparent);
-    transform: translateX(-50%) scale(1.03);
+    background: var(--primary-soft);
+    transform: translateX(-50%) translateY(-1px) scale(1.02);
+    box-shadow: var(--shadow-lg);
 }
 
 .cmt-switch-tip-text {
@@ -4423,6 +5277,8 @@ body.in-desktop-lyrics-window {
     position: absolute;
     inset: 0;
     background: var(--mask);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4432,14 +5288,17 @@ body.in-desktop-lyrics-window {
 .cmt-modal {
     position: relative;
     width: min(480px, calc(100vw - 120px));
-    background: var(--page-bg);
-    border: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent);
-    border-radius: 12px;
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+    background: var(--surface-elevated);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--specular-top), var(--shadow-lg);
     padding: 26px 28px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    animation: popover-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cmt-modal-close {

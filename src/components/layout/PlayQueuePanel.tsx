@@ -7,7 +7,12 @@ import { showAddToSheetPanel } from "../base/AddToSheetPanel";
 import { showDownloadPanel } from "../base/DownloadPanel";
 import { navigate } from "@/core/router";
 import { navigateToArtist } from "@/utils/artistNav";
-import { TrackPlayerSingleton, useCurrentMusic, usePlayList } from "@/core/trackPlayer";
+import {
+    TrackPlayerSingleton,
+    useCurrentMusic,
+    useMusicState,
+    usePlayList,
+} from "@/core/trackPlayer";
 
 /**
  * 播放列表面板（右侧抽屉）：
@@ -118,6 +123,7 @@ export default function PlayQueuePanelHost() {
     const [confirmClear, setConfirmClear] = useState(false);
     const playList = usePlayList();
     const currentMusic = useCurrentMusic();
+    const isAudioPlaying = useMusicState() === "playing";
     const listRef = useRef<HTMLDivElement>(null);
 
     // ---------- 拖拽排序 ----------
@@ -217,40 +223,11 @@ export default function PlayQueuePanelHost() {
                 }}
                 onClick={() => setVisible(false)}
             />
-            <div
-                className="play-queue-panel"
-                style={{
-                    position: "fixed",
-                    right: 0,
-                    top: 0,
-                    // 停在底部播放条上方。原来同时写了 top/height/bottom 属于过度约束，
-                    // bottom 会被忽略，导致面板盖住播放条无法暂停切歌。
-                    // fixed 元素的百分比高度按视口计算，所以这里等价于 100vh - 72px。
-                    height: "calc(100% - var(--playerbar-height))",
-                    borderTopLeftRadius: "10px",
-                    borderBottomLeftRadius: "10px",
-                    width: 320,
-                    background: "var(--page-bg)",
-                    borderLeft: "1px solid var(--divider)",
-                    zIndex: 210,
-                    display: "flex",
-                    flexDirection: "column",
-                    boxShadow: "-8px 0 32px rgba(0,0,0,0.12)",
-                    // 从右侧滑入，比原来的 slide-up（向上滑）更符合右侧抽屉的动线
-                    animation: "slide-in-right 0.2s ease",
-                }}
-            >
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        padding: "16px 16px 10px",
-                        flexShrink: 0,
-                    }}
-                >
-                    <div style={{ fontWeight: 600, fontSize: 15 }}>
-                        播放列表（{playList.length}）
+            <div className="play-queue-panel">
+                <div className="play-queue-header">
+                    <div className="play-queue-title">
+                        播放列表
+                        <span className="play-queue-count">{playList.length}</span>
                     </div>
                     <div
                         className="play-queue-close"
@@ -262,12 +239,8 @@ export default function PlayQueuePanelHost() {
                 </div>
                 <div
                     ref={listRef}
+                    className="play-queue-list"
                     style={{
-                        flex: 1,
-                        overflowY: "auto",
-                        padding: "0 8px 12px",
-                        display: "flex",
-                        flexDirection: "column",
                         gap: ROW_PITCH - 40,
                     }}
                 >
@@ -312,16 +285,24 @@ export default function PlayQueuePanelHost() {
                                 >
                                     <span className="queue-row-index">
                                         {isCurrent ? (
-                                            <Icon
-                                                name="musicNote"
-                                                size={13}
-                                                style={{ color: "var(--primary-color)" }}
-                                            />
+                                            <span
+                                                className={`playing-eq${isAudioPlaying ? "" : " paused"}`}
+                                                aria-hidden
+                                            >
+                                                <i />
+                                                <i />
+                                                <i />
+                                            </span>
                                         ) : (
                                             index + 1
                                         )}
                                     </span>
-                                    <Cover src={item.artwork} size={40} borderRadius={5} />
+                                    <Cover
+                                        src={item.artwork}
+                                        size={40}
+                                        borderRadius={6}
+                                        className="music-row-cover"
+                                    />
                                     <div className="queue-row-info">
                                         <div className="queue-row-title">{item.title}</div>
                                         <div className="queue-row-artist">{item.artist}</div>
@@ -345,50 +326,26 @@ export default function PlayQueuePanelHost() {
                     })}
                     {!playList.length && <div className="empty-hint">播放列表为空</div>}
                 </div>
-                <div
-                    style={{
-                        padding: "10px 16px",
-                        borderTop: "1px solid var(--divider)",
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        flexShrink: 0,
-                        gap: 12,
-                    }}
-                >
+                <div className="play-queue-footer">
                     <span
-                        style={{
-                            fontSize: 12,
-                            color: "var(--text-tertiary)",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            whiteSpace: "nowrap",
-                            flex: 1,
-                            minWidth: 0,
-                        }}
+                        className="play-queue-now"
                         title={currentMusic ? currentMusic.title : undefined}
                     >
                         {currentMusic ? `正在播放：${currentMusic.title}` : "未在播放"}
                     </span>
                     {playList.length > 0 && (
-                        <span
-                            style={{
-                                fontSize: 12,
-                                color: "var(--text-secondary)",
-                                cursor: "pointer",
-                                whiteSpace: "nowrap",
-                                flexShrink: 0,
-                            }}
+                        <button
+                            className="play-queue-action"
                             title="把当前播放列表整份收藏进歌单（可选已有歌单或新建）"
                             onClick={() => showAddToSheetPanel([...playList])}
                         >
                             收藏全部
-                        </span>
+                        </button>
                     )}
                     {confirmClear ? (
-                        <span style={{ display: "flex", gap: 8, flexShrink: 0, fontSize: 12 }}>
-                            <span
-                                style={{ color: "var(--primary-color)", cursor: "pointer" }}
+                        <span className="play-queue-confirm">
+                            <button
+                                className="play-queue-action danger"
                                 onClick={async () => {
                                     await TrackPlayerSingleton.clearPlayList();
                                     setConfirmClear(false);
@@ -396,29 +353,23 @@ export default function PlayQueuePanelHost() {
                                 }}
                             >
                                 确认清空
-                            </span>
-                            <span
-                                style={{ color: "var(--text-tertiary)", cursor: "pointer" }}
+                            </button>
+                            <button
+                                className="play-queue-action muted"
                                 onClick={() => setConfirmClear(false)}
                             >
                                 取消
-                            </span>
+                            </button>
                         </span>
                     ) : (
                         playList.length > 0 && (
-                            <span
-                                style={{
-                                    fontSize: 12,
-                                    color: "var(--primary-color)",
-                                    cursor: "pointer",
-                                    whiteSpace: "nowrap",
-                                    flexShrink: 0,
-                                }}
+                            <button
+                                className="play-queue-action danger"
                                 title="清空播放列表（当前这首继续播）"
                                 onClick={() => setConfirmClear(true)}
                             >
                                 清空
-                            </span>
+                            </button>
                         )
                     )}
                 </div>

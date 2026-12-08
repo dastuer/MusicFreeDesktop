@@ -41,6 +41,12 @@ export default function MusicDetailLyricPage(props: {
     const lyricRef = useRef<HTMLDivElement>(null);
     const [userScrolled, setUserScrolled] = useState(false);
     const [scrollIndex, setScrollIndex] = useState(-1);
+    const [backdropFailed, setBackdropFailed] = useState(false);
+    const [lastBackdropSrc, setLastBackdropSrc] = useState(currentMusic?.artwork ?? "");
+    if (lastBackdropSrc !== (currentMusic?.artwork ?? "")) {
+        setLastBackdropSrc(currentMusic?.artwork ?? "");
+        setBackdropFailed(false);
+    }
 
     useEffect(() => {
         if (visible && currentMusic) {
@@ -128,6 +134,19 @@ export default function MusicDetailLyricPage(props: {
 
     return (
         <div className={`music-detail-view lyric${active ? " current" : ""}`}>
+            {/* 封面动态弥散氛围背景：高模糊封面图 + 随明暗主题切换的柔光遮罩 */}
+            <div className="music-detail-backdrop" aria-hidden>
+                {currentMusic.artwork && !backdropFailed && (
+                    <img
+                        className="music-detail-backdrop-img"
+                        src={currentMusic.artwork}
+                        alt=""
+                        draggable={false}
+                        onError={() => setBackdropFailed(true)}
+                    />
+                )}
+                <div className="music-detail-backdrop-wash" />
+            </div>
             <button
                 className="titlebar-nav-btn music-detail-collapse"
                 style={{ width: 36, height: 36 }}
@@ -167,14 +186,94 @@ export default function MusicDetailLyricPage(props: {
                 </button>
             )}
             <div className="music-detail-body">
-                <div className={`music-detail-cover-wrap${playing ? " playing" : ""}`}>
-                    <Cover
-                        src={currentMusic.artwork}
-                        size="100%"
-                        borderRadius="50%"
-                        className="music-detail-cover"
-                        style={{ width: "100%", height: "100%" }}
-                    />
+                <div className="music-detail-turntable">
+                    {/* 精致金属唱针：播放时落到黑胶纹路区，暂停时优雅抬起归位 */}
+                    <div
+                        className={`music-detail-tonearm${playing ? " playing" : ""}`}
+                        aria-hidden
+                    >
+                        <svg viewBox="0 0 112 180" fill="none">
+                            <defs>
+                                <linearGradient id="mfd-arm-metal" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stopColor="#f4f4f8" />
+                                    <stop offset="48%" stopColor="#b5b6c0" />
+                                    <stop offset="100%" stopColor="#dfe0e8" />
+                                </linearGradient>
+                                <linearGradient id="mfd-arm-hub" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stopColor="#f8f8fc" />
+                                    <stop offset="100%" stopColor="#9d9fa9" />
+                                </linearGradient>
+                                <linearGradient id="mfd-arm-head" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stopColor="#46464f" />
+                                    <stop offset="100%" stopColor="#1e1e24" />
+                                </linearGradient>
+                            </defs>
+                            {/* 唱臂主杆：从枢轴沿自然折角延伸至唱头 */}
+                            <path
+                                d="M22 22 L42 86 Q45 96 53 102 L77 121"
+                                stroke="url(#mfd-arm-metal)"
+                                strokeWidth="6.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                            {/* 细高光描边增强金属立体感 */}
+                            <path
+                                d="M21 22 L41 85 Q44 94 52 100 L76 119"
+                                stroke="rgba(255,255,255,0.55)"
+                                strokeWidth="1.4"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                            {/* 唱头壳体与针尖 */}
+                            <g transform="translate(80, 124) rotate(38)">
+                                <rect
+                                    x="-8"
+                                    y="-5"
+                                    width="22"
+                                    height="12"
+                                    rx="3"
+                                    fill="url(#mfd-arm-head)"
+                                    stroke="rgba(255,255,255,0.22)"
+                                    strokeWidth="0.9"
+                                />
+                                <rect
+                                    x="-3"
+                                    y="-2.2"
+                                    width="12"
+                                    height="2.2"
+                                    rx="1.1"
+                                    fill="rgba(255,255,255,0.42)"
+                                />
+                                <path
+                                    d="M14 1 L18 1.8"
+                                    stroke="#e2e3ea"
+                                    strokeWidth="1.8"
+                                    strokeLinecap="round"
+                                />
+                            </g>
+                            {/* 枢轴底座：外环 + 金属倒角 + 中心轴帽 */}
+                            <circle
+                                cx="22"
+                                cy="22"
+                                r="16"
+                                fill="rgba(28, 28, 34, 0.72)"
+                                stroke="rgba(255, 255, 255, 0.28)"
+                                strokeWidth="1.2"
+                            />
+                            <circle cx="22" cy="22" r="11" fill="url(#mfd-arm-hub)" />
+                            <circle cx="22" cy="22" r="4.8" fill="#2c2c34" />
+                            <circle cx="20.6" cy="20.6" r="1.4" fill="rgba(255, 255, 255, 0.55)" />
+                        </svg>
+                    </div>
+                    <div className={`music-detail-cover-wrap${playing ? " playing" : ""}`}>
+                        <Cover
+                            src={currentMusic.artwork}
+                            size="100%"
+                            borderRadius="50%"
+                            className="music-detail-cover"
+                            style={{ width: "100%", height: "100%" }}
+                        />
+                    </div>
                 </div>
                 <div className="music-detail-info">
                     <div className="music-detail-title">{currentMusic.title}</div>
@@ -233,24 +332,27 @@ export default function MusicDetailLyricPage(props: {
                                 <div className="empty-hint">纯音乐，请欣赏</div>
                             )}
                         </div>
-                        {/* 滑动歌词时钉在歌词区右侧：滚动位置那行的起始时间，点击跳到该句 */}
+                        {/* 滑动歌词时钉在歌词区右侧：水平准星细线 + 起始时间胶囊，点击跳到该句 */}
                         {scrollLine && (
-                            <button
-                                className="lyric-time-pill"
-                                title="跳到这句"
-                                onClick={() => {
-                                    TrackPlayerSingleton.seekTo(scrollLine.time);
-                                    // 暂停状态下点胶囊：跳到该句后继续播放
-                                    if (!playing) {
-                                        TrackPlayerSingleton.togglePlay();
-                                    }
-                                    setUserScrolled(false);
-                                    clearTimeout((lyricRef.current as any)?._scrollTimer);
-                                }}
-                            >
-                                <Icon name="play" size={10} />
-                                {formatTime(scrollLine.time)}
-                            </button>
+                            <>
+                                <div className="lyric-seek-guide" aria-hidden />
+                                <button
+                                    className="lyric-time-pill"
+                                    title="跳到这句"
+                                    onClick={() => {
+                                        TrackPlayerSingleton.seekTo(scrollLine.time);
+                                        // 暂停状态下点胶囊：跳到该句后继续播放
+                                        if (!playing) {
+                                            TrackPlayerSingleton.togglePlay();
+                                        }
+                                        setUserScrolled(false);
+                                        clearTimeout((lyricRef.current as any)?._scrollTimer);
+                                    }}
+                                >
+                                    <Icon name="play" size={10} />
+                                    {formatTime(scrollLine.time)}
+                                </button>
+                            </>
                         )}
                     </div>
                 </div>
