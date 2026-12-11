@@ -15,7 +15,11 @@ import {
 } from "./musicHistory";
 import { matchLocalLyric } from "./localLyricMatch";
 import { getQuality, setQuality } from "./appConfig";
-import { registerMediaElement, unregisterMediaElement } from "./audioEffect";
+import {
+    registerMediaElement,
+    setPlaybackActive,
+    unregisterMediaElement,
+} from "./audioEffect";
 import {
     bindProgressPersistence,
     clearAllProgress,
@@ -418,6 +422,12 @@ class TrackPlayer extends EventEmitter {
         // 音效开着就接进 Web Audio 总线（关着不碰，保持原生直出）
         registerMediaElement(audio);
         this.audio = audio;
+
+        // 音效总线跟着播放状态走：播时立刻唤醒，暂停/停止后延迟挂起以释放 CoreAudio 输出
+        store.sub(musicStateAtom, () => {
+            setPlaybackActive(store.get(musicStateAtom) === "playing");
+        });
+        setPlaybackActive(store.get(musicStateAtom) === "playing");
 
         // 恢复上次播放会话（播放列表 + 当前歌曲 + 进度），见 restoreSession
         this.restoreSession();
@@ -1319,9 +1329,13 @@ class TrackPlayer extends EventEmitter {
                 return;
             }
             audio.currentTime = 0;
-            audio.play().catch((e) =>
-                console.warn("[trackPlayer] repeat-single failed", e?.name ?? e),
-            );
+            setPlaybackActive(true);
+            audio.play().catch((e) => {
+                console.warn("[trackPlayer] repeat-single failed", e?.name ?? e);
+                if (audio.paused) {
+                    setPlaybackActive(false);
+                }
+            });
             return;
         }
         // 队列空了、只剩这一首"孤儿"还在听（清空过播放列表）：播完就到头了，
@@ -2042,6 +2056,7 @@ class TrackPlayer extends EventEmitter {
                 return;
             }
             this.isLoading = false;
+            setPlaybackActive(true);
             await audio.play();
             if (this.pendingPlayId === playId) {
                 setAtom(musicStateAtom, "playing");
@@ -2050,6 +2065,9 @@ class TrackPlayer extends EventEmitter {
             if (this.pendingPlayId !== playId) {
                 // 失败来自一次已被取代的请求，不该弹提示、也不该自动跳歌
                 return;
+            }
+            if (this.audio?.paused !== false) {
+                setPlaybackActive(false);
             }
             // 能走到这说明解析已拿到过链接、是播放环节出的问题：允许按档降级自救
             await this.handlePlayFailure(target, describePlayError(e));
@@ -2068,8 +2086,12 @@ class TrackPlayer extends EventEmitter {
             }
             return;
         }
+        setPlaybackActive(true);
         audio.play().catch((e) => {
             console.warn("[trackPlayer] resume failed", e?.name ?? e);
+            if (audio.paused) {
+                setPlaybackActive(false);
+            }
         });
     }
 

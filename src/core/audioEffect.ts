@@ -323,6 +323,10 @@ interface ISurroundNodes {
 }
 
 let graph: IGraph | null = null;
+let playbackActive = false;
+let suspendTimer: ReturnType<typeof setTimeout> | null = null;
+/** 暂停后延迟挂起 AudioContext：切歌/无缝换源不断流，真正暂停时释放系统音频输出与防休眠锁 */
+const SUSPEND_DELAY_MS = 300;
 
 /** 环境音效节点组：干声直通 + 湿声经卷积混响，两者按 wet 混合 */
 interface IReverbNodes {
@@ -535,13 +539,14 @@ function buildGraph(): IGraph | null {
             dryGain,
             output,
         };
+        applySettingsToGraph(getAudioEffectSettings());
         /**
          * 系统休眠 / 音频设备切换会让上下文自己挂起，一旦挂起整个图就停止输出，
-         * 表现为「歌在走但没声音」。这里在每次挂起时立刻尝试恢复：
-         * 有用户手势后 resume 是允许的，静默失败也不影响下次播放。
+         * 表现为「歌在走但没声音」。这里仅在处于播放态时自动恢复：
+         * 暂停期间我们会主动 suspend() 释放 CoreAudio 输出与防休眠锁，不能再被自己拉起。
          */
         ctx.addEventListener("statechange", () => {
-            if (ctx.state === "suspended" && getAudioEffectSettings().enabled) {
+            if (ctx.state === "suspended" && playbackActive) {
                 void ctx.resume().catch(() => undefined);
             }
         });
@@ -564,7 +569,7 @@ function connectElement(el: HTMLMediaElement) {
         return;
     }
     const settings = getAudioEffectSettings();
-    if (!settings.enabled) {
+    if (!settings.enabled || !playbackActive) {
         return;
     }
     const g = buildGraph();
@@ -580,8 +585,8 @@ function connectElement(el: HTMLMediaElement) {
         void g.ctx
             .resume()
             .then(() => {
-                // 期间可能被关掉、或元素已退场
-                if (getAudioEffectSettings().enabled && liveElements.has(el)) {
+                // 期间可能被关掉、暂停或元素已退场
+                if (playbackActive && getAudioEffectSettings().enabled && liveElements.has(el)) {
                     connectElement(el);
                 }
             })
@@ -655,14 +660,47 @@ function commitSettings(next: IAudioEffectSettings) {
     store.set(audioEffectAtom, normalized);
     setConfig(STORAGE_KEY, normalized);
     applySettingsToGraph(normalized);
-    // 刚从关变开：把此刻所有活着的元素一次性接上（含正在播的那首）
-    if (normalized.enabled) {
+    // 刚从关变开：仅在播放中才立刻唤醒并接管所有活着的元素；暂停时留到起播再接
+    if (normalized.enabled && playbackActive) {
         liveElements.forEach(connectElement);
         const g = buildGraph();
         if (g?.ctx.state === "suspended") {
             void g.ctx.resume().catch(() => undefined);
         }
     }
+}
+
+/**
+ * 同步播放器的实际播放状态到音效总线。
+ *
+ * - 播放时：立刻唤醒 AudioContext，并在音效开启时把已登记的 <audio> 接入总线；
+ * - 暂停/停止时：延迟 300ms 挂起 AudioContext，既避免切歌/无缝换源断流，
+ *   又能在真正暂停时释放 CoreAudio 输出流与系统防休眠锁（NoIdleSleepAssertion）。
+ */
+export function setPlaybackActive(active: boolean) {
+    playbackActive = active;
+    if (suspendTimer) {
+        clearTimeout(suspendTimer);
+        suspendTimer = null;
+    }
+    if (active) {
+        if (getAudioEffectSettings().enabled) {
+            liveElements.forEach(connectElement);
+        }
+        if (graph && graph.ctx.state === "suspended") {
+            void graph.ctx.resume().catch(() => undefined);
+        }
+        return;
+    }
+    if (!graph || graph.ctx.state !== "running") {
+        return;
+    }
+    suspendTimer = setTimeout(() => {
+        suspendTimer = null;
+        if (!playbackActive && graph && graph.ctx.state === "running") {
+            void graph.ctx.suspend().catch(() => undefined);
+        }
+    }, SUSPEND_DELAY_MS);
 }
 
 /**
