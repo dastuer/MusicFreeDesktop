@@ -1,5 +1,7 @@
 import { app, BrowserWindow, Menu, Tray, globalShortcut, ipcMain, nativeImage } from "electron";
 import type { NativeImage } from "electron";
+import fs from "fs";
+import path from "path";
 import type configStoreType from "./configStore";
 
 /** configStore 默认导出的是实例，这里借实例拿类型 */
@@ -72,6 +74,47 @@ const images: {
 };
 
 let shortcutsRegistered = false;
+let lastNowPlayingKey = "";
+
+/** ---------- 本机播放状态导出（供 Palm 等遥控端实时读取） ---------- */
+
+function nowPlayingPath(): string {
+    return path.join(app.getPath("userData"), "now-playing.json");
+}
+
+function writeNowPlayingFile(force = false) {
+    const key = `${snapshot.hasMusic ? 1 : 0}|${snapshot.playing ? 1 : 0}|${snapshot.title}|${snapshot.artist}`;
+    if (!force && key === lastNowPlayingKey) {
+        return;
+    }
+    lastNowPlayingKey = key;
+    try {
+        const filePath = nowPlayingPath();
+        const tmpPath = `${filePath}.${process.pid}.tmp`;
+        const payload = JSON.stringify({
+            appName: "MusicFreeDesktop",
+            pid: process.pid,
+            playing: snapshot.playing,
+            hasMusic: snapshot.hasMusic,
+            title: snapshot.title,
+            artist: snapshot.artist,
+            updatedAt: Date.now(),
+        });
+        fs.writeFileSync(tmpPath, payload, { encoding: "utf-8", mode: 0o600 });
+        fs.renameSync(tmpPath, filePath);
+    } catch {
+        // 状态文件导出失败不影响播放器主流程
+    }
+}
+
+function removeNowPlayingFile() {
+    lastNowPlayingKey = "";
+    try {
+        fs.unlinkSync(nowPlayingPath());
+    } catch {
+        // 文件可能已不存在，忽略
+    }
+}
 
 /** ---------- 渲染进程 → 主进程的小通道 ---------- */
 
@@ -297,6 +340,7 @@ export function setup(options: {
         snapshot = { ...snapshot, ...state };
         refreshTray();
         refreshThumbar();
+        writeNowPlayingFile();
     });
 
     ipcMain.handle("system:setShortcutsEnabled", (_e, enabled: boolean) => {
@@ -312,6 +356,7 @@ export function setup(options: {
 
     ensureTray();
     applyShortcuts(configStoreRef.get("app.globalShortcuts.enabled", false) === true);
+    writeNowPlayingFile(true);
 }
 
 /** 主窗口创建完成后调用（缩略图按钮挂在新窗口上） */
@@ -326,6 +371,7 @@ app.on("will-quit", () => {
         // ignore
     }
     shortcutsRegistered = false;
+    removeNowPlayingFile();
     if (tray) {
         tray.destroy();
         tray = null;
